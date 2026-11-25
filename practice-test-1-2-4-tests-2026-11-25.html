@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- This file contains a complete offline HTML application. If downloaded as .txt,
+     rename the extension to .html and open it in a modern browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Search Marketing Corrections Trainer</title>
+<style>
+:root{--blue:#0e296b;--teal:#006b72;--ink:#172b43;--muted:#4c6072;--bg:#f3f6f8;--line:#c6d4de;--green:#166534;--red:#a62020;--amber:#825300}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+header{background:var(--blue);color:white;padding:22px max(20px,calc((100vw - 1040px)/2));}
+header p{margin:0;font-size:15px;color:#fff}header strong{font-size:19px}
+main{max-width:1040px;margin:32px auto;padding:0 20px 50px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.18;color:var(--blue);margin:0 0 18px}
+h2{font-size:26px;line-height:1.3;margin:0 0 18px;color:var(--blue)}
+h3{font-size:19px;line-height:1.4;margin:18px 0 8px}
+p{margin:8px 0 16px}ul,ol{padding-left:25px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:30px;box-shadow:0 6px 24px #0e296b08}
+.welcome{padding:46px 38px}.subtitle{font-size:21px;color:var(--muted)}
+.eyebrow{font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:bold;color:var(--teal);margin:0 0 12px}
+.features{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.features span,.tag{border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px}
+.tag{display:inline-block;background:#fff5db;border-color:#dbb967;color:#704800;font-weight:bold;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:1px solid transparent;border-radius:8px;background:var(--blue);color:white;padding:12px 20px;font-weight:bold;min-height:46px}
+button:hover:not(:disabled){background:var(--teal)}button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:white;color:var(--blue);border-color:var(--blue)}
+button.secondary:hover:not(:disabled){background:#eaf0f6;color:var(--blue)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin:0 0 8px;color:var(--muted)}
+progress{display:block;width:100%;height:12px;border:none;border-radius:8px;overflow:hidden;background:#dce5ec;margin-bottom:24px;accent-color:var(--teal)}
+progress::-webkit-progress-bar{background:#dce5ec}progress::-webkit-progress-value{background:var(--teal)}progress::-moz-progress-bar{background:var(--teal)}
+.question-text{font-size:20px;font-weight:normal}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:16px;color:var(--muted);margin-bottom:12px;padding:0}
+.choice,.order-row,.match-row{border:1px solid var(--line);border-radius:9px;margin:10px 0;padding:15px 16px;background:white}
+.choice{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.choice:hover{background:#f3f7fa}.choice:has(input:checked){border-color:var(--blue);background:#edf3fa}
+input[type=checkbox]{width:21px;height:21px;flex-shrink:0;margin:3px 0 0;accent-color:var(--blue)}
+.choice .text{flex:1}.status{display:block;font-size:14px;font-weight:bold;margin-top:5px}
+.choice.correct,.order-row.correct,.match-row.correct{background:#eef8f0;border:2px solid var(--green);color:var(--green)}
+.choice.wrong,.order-row.wrong,.match-row.wrong{background:#fff0f0;border:2px solid var(--red);color:var(--red)}
+.choice.missed{background:#fff6df;border:2px solid var(--amber);color:var(--amber)}
+.choice.locked{cursor:default}
+.order-row{display:flex;align-items:center;gap:14px}
+.position{background:#eaf0f6;border-radius:50%;height:32px;width:32px;flex:0 0 32px;display:grid;place-items:center;color:var(--blue);font-weight:bold}
+.order-text{flex:1}.moves{display:flex;gap:6px}
+.moves button{padding:6px 10px;font-size:15px;min-height:42px}
+.match-row label{display:block;font-weight:bold;margin-bottom:10px}
+select{font:inherit;width:100%;max-width:480px;padding:11px;border:1px solid #788c9e;border-radius:6px;color:var(--ink);background:white;min-height:46px}
+select:disabled,input:disabled{opacity:1}
+.feedback{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.verdict{padding:12px 16px;border-radius:8px;font-weight:bold;font-size:21px}
+.verdict.correct{background:#eef8f0;color:var(--green)}.verdict.wrong{background:#fff0f0;color:var(--red)}
+.tip{border-left:4px solid var(--teal);padding:12px 16px;background:#eaf5f5;margin:18px 0}
+.tip h3{margin-top:0;color:var(--teal)}.tip p{margin-bottom:0}
+details{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--blue)}details ul{margin-bottom:0}
+.helper{font-size:15px;color:var(--muted);margin:12px 0 0}
+.error{color:var(--red);font-weight:bold;min-height:1.5em;margin:8px 0 0}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.metric{padding:20px;background:#edf3fa;border-radius:10px}.metric strong{display:block;font-size:38px;color:var(--blue)}.metric span{font-size:15px;color:var(--muted)}
+.review{list-style:none;padding:0}.review>li{padding:18px 0;border-bottom:1px solid var(--line)}
+.review-title{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.review-title h3{margin:0}
+.badge{font-size:14px;white-space:nowrap;font-weight:bold}.badge.correct{color:var(--green)}.badge.wrong{color:var(--red)}
+.review .tag{margin:10px 0 0}.review p{margin:8px 0 12px}
+.table-scroll{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}caption{text-align:left;font-weight:bold;color:var(--blue);margin-bottom:12px}
+th,td{padding:14px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--blue);color:white}tbody tr:nth-child(even){background:#f3f7fa}
+.results-section{margin-top:28px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}footer{text-align:center;font-size:14px;color:var(--muted);padding:0 20px 28px}
+@media(max-width:600px){main{padding:0 14px 30px;margin-top:20px}.card,.welcome{padding:22px 18px}.order-row{flex-wrap:wrap;padding:12px}.moves{margin-left:46px}.review-title{flex-wrap:wrap}header{padding:18px}.question-text{font-size:19px}.actions button{width:100%}th,td{padding:10px}h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><strong>Search Marketing Corrections Trainer</strong><p>Practice • Understand • Remember</p></header>
+<main id="app">
+<section id="start" class="card welcome" aria-labelledby="welcome-title">
+<p class="eyebrow">Your corrections study dashboard</p>
+<h1 id="welcome-title">Search Marketing Corrections Trainer</h1>
+<p class="subtitle">Practice the concepts missed across Attempts 1–4</p>
+<p>Build confidence with immediate feedback, clear explanations, and test-day memory tips.</p>
+<div class="features"><span>22 questions</span><span>Multiple response</span><span>Ordering</span><span>Matching</span></div>
+<p>Work through one question at a time. After checking an answer, review the explanation before moving on. Repeat weaknesses are marked <strong>High-Priority Repeat Topic</strong>.</p>
+<p class="helper">One point per fully correct question. Results include missed-question review and a targeted retry. Runs stay in this browser tab only; refreshing resets the training.</p>
+<div class="actions"><button id="start-button" type="button">Start Training</button></div>
+</section>
+<section id="training" hidden aria-labelledby="question-title">
+<div class="progress-meta"><span id="counter"></span><span id="mode-label"></span></div>
+<progress id="progress" value="0" max="22" aria-label="Questions completed"></progress>
+<div class="card">
+<p class="eyebrow" id="question-type"></p>
+<div id="priority"></div>
+<h2 id="question-title" tabindex="-1"></h2>
+<p id="prompt" class="question-text"></p>
+<form id="answer-form">
+<fieldset id="answer-fieldset"><legend id="instructions"></legend><div id="interaction"></div></fieldset>
+<p id="selection-hint" class="helper" aria-live="polite"></p>
+<p id="validation" class="error" role="alert"></p>
+<div class="actions"><button id="check" type="submit">Check Answer</button></div>
+</form>
+<section id="feedback" class="feedback" hidden aria-labelledby="verdict">
+<h3 id="verdict" class="verdict" tabindex="-1"></h3>
+<h3>Correct answer</h3><div id="correct-answer"></div>
+<h3>Why this is correct</h3><p id="explanation"></p>
+<div class="tip"><h3>Test-day memory tip</h3><p id="memory-tip"></p></div>
+<details id="other-details"><summary>Why the other options are wrong</summary><ul id="other-options"></ul></details>
+<div class="actions"><button id="next" type="button">Next Question</button></div>
+</section>
+</div>
+</section>
+<section id="results" hidden aria-labelledby="results-title">
+<div class="card">
+<p class="eyebrow" id="result-mode"></p>
+<h1 id="results-title" tabindex="-1">Training results</h1>
+<div class="score-grid">
+<div class="metric"><strong id="score"></strong><span>Fully correct questions</span></div>
+<div class="metric"><strong id="percentage"></strong><span>Final score</span></div>
+</div>
+<p id="readiness"></p>
+<p class="helper" id="scope-note"></p>
+<div class="actions"><button id="retry" type="button">Retry Missed Questions Only</button><button id="restart" class="secondary" type="button">Restart Full Training</button></div>
+</div>
+<section class="card results-section" aria-labelledby="review-heading"><h2 id="review-heading">Question review</h2><p class="helper">Correct or missed status for every question. Missed questions include the answer, explanation, and memory tip.</p><ol id="review-list" class="review"></ol></section>
+<section class="card results-section" aria-labelledby="cues-heading"><h2 id="cues-heading">Test-Day Recognition Cues</h2><div class="table-scroll"><table><caption>Recognize the wording. Recall the concept.</caption><thead><tr><th scope="col">If the question mentions…</th><th scope="col">Look for answers about…</th></tr></thead><tbody id="cues-body"></tbody></table></div></section>
+</section>
+</main>
+<footer>Self-contained offline training • No accounts, tracking, or network connections</footer>
+<script>
+"use strict";
+const BANK = [{"id": 1, "title": "SEO Trust and Reputation", "type": "multiple", "prompt": "A website has to be trustworthy and reliable in order to rank in Google. What steps can you take to enhance the reputation of a website from an SEO perspective?", "options": ["Drive more SEO juice directly from links on social media", "Ask bloggers to publish articles about the products and link back to the site", "Build up links between the website and trusted websites", "Include high-resolution images on the home page"], "correct": [1, 2], "why": "Trust and reputation in SEO are built primarily through authoritative, relevant backlinks. Images can support user experience but do not establish domain authority.", "others": ["Social media links are usually not the authoritative backlink signal being tested here.", "High-resolution homepage images do not build SEO trust or authority."], "tip": "Trust = credible links, not attractive images.", "priority": true}, {"id": 2, "title": "Historical Web-Metrics Forecasting", "type": "multiple", "prompt": "Analysts use historical web metrics to make e-commerce forecasts, using one or two static metrics and one variable metric. What steps are involved in this forecasting method?", "options": ["Calculate your media spend", "Assign an average CPC to all channels", "Incorporate multiple business goals", "Distribute your overall goal among your channels"], "correct": [0, 3], "why": "This method starts with the overall goal, distributes it across channels, and calculates the spend needed. One average CPC across all channels is too simplistic.", "others": ["A blanket average CPC ignores channel-specific performance.", "Multiple business goals makes the model less focused; the approach begins with an overall target."], "tip": "Forecast: Goal → channel split → spend.", "priority": true}, {"id": 3, "title": "Conversion-Optimization Metrics", "type": "multiple", "prompt": "Of the thousands of metrics available, what are the key metrics you should monitor to best optimize a website's conversions?", "options": ["Views per user", "Average engagement time", "Value per visit", "New visitor conversion rate"], "correct": [2, 3], "why": "These are directly tied to conversion effectiveness, revenue value, and new-user acquisition. Engagement time can be useful, but it is not one of the key conversion-optimization metrics in this question.", "others": ["Views per user is a usage metric, not a core conversion metric.", "Average engagement time measures engagement, not conversion value or conversion rate."], "tip": "When the question says conversion optimization, choose value and conversion rate.", "priority": true}, {"id": 4, "title": "Performance Max Benefits", "type": "multiple", "prompt": "Why should marketers consider using Performance Max campaigns?", "options": ["Marketers control the ad serving", "Reporting is granular", "They have a simplified campaign setup", "They can help you create assets"], "correct": [2, 3], "why": "Performance Max uses Google's automation and AI across channels. It simplifies campaign setup and can support creative asset development, but it reduces manual control and granular reporting.", "others": ["PMax does not give marketers detailed control over ad serving.", "Reporting is not the primary fine-grained advantage of PMax."], "tip": "PMax = powerful automation, minimal manual control.", "priority": true}, {"id": 5, "title": "Quality Score Improvement", "type": "multiple", "prompt": "CPC in Google Ads can be improved by increasing Quality Score. What tactics can be employed to do this?", "options": ["Ensure the landing page is relevant to your keywords", "Avoid using negative keywords", "Use single-keyword ad groups", "Include exciting benefits not mentioned on your landing page"], "correct": [0, 2], "why": "Quality Score improves when the keyword, ad, and landing page are tightly relevant. Single-keyword ad groups can help strengthen this relevance.", "others": ["Negative keywords usually improve relevance by filtering irrelevant traffic.", "Benefits that do not appear on the landing page create a mismatch and can weaken landing-page relevance."], "tip": "Relevance drives Quality Score; negative keywords protect relevance.", "priority": false}, {"id": 6, "title": "Google Ads Success Metrics", "type": "multiple", "prompt": "What performance metrics can you use to discover whether your Google Ads campaign is successful?", "options": ["Bid level", "Page shares", "Cost per click", "Quality Score"], "correct": [2, 3], "why": "CPC tracks cost efficiency, while Quality Score reflects relevance and affects ad placement and cost. Page shares are not a core paid-search performance metric.", "others": ["Bid level is an input or setting, not a success measure by itself.", "Page shares are not a standard Google Ads performance metric."], "tip": "Paid-search measurement = Quality + Cost.", "priority": true}, {"id": 7, "title": "Hypothesis Testing Order", "type": "ordering", "prompt": "Put the steps for effective hypothesis testing in the correct order.", "items": ["Identify the goal for the test", "Create your control (existing variables) and test (new variables)", "Set your test split, sample size, test length, and channel or campaign to test", "Begin testing"], "why": "First define the goal and groups, then configure the testing logistics, then launch.", "tip": "Goal → Groups → Guidelines → Go.", "priority": true}, {"id": 8, "title": "Comparative Forecasting Order", "type": "ordering", "prompt": "Put the steps for comparative analysis used to forecast search performance in the correct order.", "items": ["Choose recent comparable data sets and work out your current percentage difference", "Work out your yearly multiplier by comparing your recent data sets to the same period last year", "Forecast what future months look like based on yearly growth", "Validate the outcome against your current percentage difference"], "why": "Establish the baseline comparison, calculate growth, forecast forward, and validate at the end.", "tip": "Compare → Multiply → Forecast → Validate.", "priority": false}, {"id": 9, "title": "Keyword Research Order", "type": "ordering", "prompt": "Put the keyword-research steps in the correct order.", "items": ["Pick a topic or theme to focus on and research", "Brainstorm keywords", "Review keyword value and difficulty", "Choose primary, secondary, and tertiary keywords", "Create topic clusters", "Prioritize your target keywords"], "why": "Begin broad with themes and terms, assess opportunity, assign keyword roles, organize into clusters, and then establish priorities.", "tip": "Topic → Terms → Value → Roles → Clusters → Priority.", "priority": false}, {"id": 10, "title": "Long-Tail vs. Short-Tail Keywords", "type": "matching", "prompt": "Match each keyword characteristic to the correct keyword type.", "pairs": [["Easier to research", "Short-tail keyword"], ["Harder to research", "Long-tail keyword"], ["Harder to convert", "Short-tail keyword"], ["Easier to rank", "Long-tail keyword"], ["Showing higher buyer intent", "Long-tail keyword"], ["Harder to rank", "Short-tail keyword"]], "why": "Short-tail terms are broad, high-volume, and competitive. Long-tail terms are specific, lower volume, easier to rank for, and more likely to signal purchase intent.", "tip": "Short = broad and competitive. Long = specific and ready.", "priority": false}, {"id": 11, "title": "ChatGPT Benefits", "type": "multiple", "prompt": "Identify the key benefits that ChatGPT can bring to digital marketers.", "options": ["Complex content review", "Content creation at scale", "Brainstorming content ideas", "Access to real-time information"], "correct": [1, 2], "why": "ChatGPT is especially useful for generating ideas and producing first drafts efficiently. It should not be relied upon for unsupervised complex review or guaranteed real-time information.", "others": ["Complex review requires human expertise and editing.", "ChatGPT does not inherently provide reliable real-time information."], "tip": "ChatGPT starts the work: ideas and drafts. People finish it: review and judgment.", "priority": false}, {"id": 12, "title": "Benefits of Ad Assets", "type": "multiple", "prompt": "What are the benefits of using ad assets in a PPC campaign?", "options": ["They are easy to manage and require little attention", "They can increase the Quality Score", "They drive more clicks to the website", "They do not need to be monitored or adjusted"], "correct": [1, 2], "why": "Ad assets improve ad relevance and provide additional useful information, which can improve click-through rate and Quality Score. They still need monitoring and optimization.", "others": ["Ad assets require testing, monitoring, and adjustment.", "Nothing in PPC is permanently “set it and forget it.”"], "tip": "Assets add value, visibility, and clicks—not “set it and forget it.”", "priority": false}, {"id": 13, "title": "Industry Changes and Search Strategy", "type": "multiple", "prompt": "How can industry changes impact your search marketing strategy?", "options": ["Mobile developments may affect device bidding strategy", "Economic factors may influence the number of future entrants to the market", "New platforms may require an additional budget spend", "Resurgent TV ads will eclipse search in a year or two"], "correct": [0, 2], "why": "These options identify direct, actionable implications for search execution—device bidding and channel budget planning.", "others": ["The economic-factor option is too indirect for the search-strategy action being tested.", "The TV-ad claim is speculative and not a defensible planning input."], "tip": "Choose industry changes that lead directly to a search action: bidding, budget, targeting, channels, or technology.", "priority": false}, {"id": 14, "title": "SEO Strategy Activities for Traffic", "type": "multiple", "prompt": "What activities and tactics can be considered when developing an SEO strategy to ensure a positive impact on site traffic?", "options": ["Tailor the content of landing pages to target key demographics", "Repurpose content for email marketing campaigns", "Create content suitable for use across all devices", "Focus on Google for voice search queries"], "correct": [0, 1], "why": "Targeted landing pages improve relevance for specific audiences, and content distribution through email expands reach and can drive traffic. Cross-device content is good practice but is not the traffic-focused tactic being tested here.", "others": ["Cross-device suitability is a UX principle, not the selected traffic-growth strategy in this question.", "Focusing only on Google for voice queries is too narrow and not a complete SEO traffic tactic."], "tip": "SEO traffic strategy = targeted content + distribution.", "priority": false}, {"id": 15, "title": "Google Content Quality Criteria", "type": "multiple", "prompt": "In order to help search marketers understand what is required, Google publishes guidelines on creating quality content. What criteria does Google use to evaluate content quality?", "options": ["Mobile user needs", "Page speed", "Page quality", "Page conversions"], "correct": [0, 2], "why": "Google's quality-content evaluation centers on meeting user needs and page quality. Page speed is technical SEO; conversion performance is a business measure.", "others": ["Page speed is a technical factor, not the quality-content criterion asked for.", "Page conversions are valuable to the business but are not a direct content-quality criterion."], "tip": "Content quality = people and usefulness. Speed = technical SEO.", "priority": false}, {"id": 16, "title": "User Interaction Signals", "type": "multiple", "prompt": "What are the main user interaction signals that SEO experts believe Google currently relies on?", "options": ["Dwell time", "Page shares", "Title tags", "Clickthrough rate"], "correct": [0, 3], "why": "CTR reflects whether users select the result, while dwell time reflects what happens after the click. These are behavioral signals.", "others": ["Page shares are social activity, not the interaction signal in this context.", "Title tags are an on-page SEO element, not user behavior."], "tip": "Interaction = the decision to click and what happens after the click.", "priority": false}, {"id": 17, "title": "AI for Content Development", "type": "multiple", "prompt": "How can AI tools help digital marketers streamline and enhance their content development?", "options": ["Create content based purely on data", "Eliminate the need for creativity", "Generate ideas for content", "Create initial drafts of content"], "correct": [2, 3], "why": "AI is an assistant for ideation and drafting. Human creativity, expertise, editing, brand governance, and review remain necessary.", "others": ["Data alone should not determine all content.", "AI does not eliminate the need for creativity."], "tip": "AI assists creativity; it does not replace it.", "priority": false}, {"id": 18, "title": "Display Campaign Bidding Strategy", "type": "multiple", "prompt": "When launching a new display campaign and setting your overall strategy, what are the best practices to follow?", "options": ["When launching a new campaign, start with an automated bid optimization strategy", "Tailor your advertising goals to Google's automated campaign recommendations", "Set your maximum bid to between 3% and 5% above your closest competitors' bids", "Think about your advertising goals—your strategy should always align with your goals"], "correct": [0, 3], "why": "Campaign objectives should drive bidding and strategy. Automated bidding can support early optimization, but Google recommendations should not define your business goals.", "others": ["Goals should guide automation, not the other way around.", "Competitor-bid formulas are arbitrary and not a best-practice strategy."], "tip": "Goals come first; automation serves the goals.", "priority": false}, {"id": 19, "title": "AI for Customer Personas", "type": "multiple", "prompt": "How can businesses use AI to help them effectively create customer personas?", "options": ["Uncover niche segments", "Create content worth sharing", "Collect customer data", "Focus only on long-term customers"], "correct": [0, 2], "why": "Persona development depends on understanding audience data and identifying meaningful segments. Content creation is a downstream activity, not persona creation.", "others": ["Creating shareable content is content marketing, not persona-building.", "Focusing only on long-term customers is too narrow."], "tip": "Personas are built from data, not from content ideas.", "priority": false}, {"id": 20, "title": "Size of the Marketing Opportunity", "type": "multiple", "prompt": "Which activities can help you determine the size of the search marketing opportunity?", "options": ["Survey internal stakeholders for their opinion", "Assess the search volume for queries related to your company", "Analyze your traditional media spend", "Assess the level of competition"], "correct": [1, 3], "why": "Opportunity sizing is based on external market demand and the competitive landscape, not internal opinion or unrelated historical media spending.", "others": ["Internal views are not a market-size measure.", "Traditional media spend does not quantify actual search demand."], "tip": "Market opportunity = demand + competition.", "priority": false}, {"id": 21, "title": "Chart Types", "type": "matching", "prompt": "Match the description to the chart type.", "pairs": [["Best for comparing multiple data series", "Column chart"], ["Useful for understanding the cumulative effect of sequentially introduced positive or negative values", "Waterfall chart"], ["Used to show stages in a process", "Funnel chart"], ["Displays hierarchical data as nested rectangles", "Treemap chart"]], "why": "Each chart type serves a distinct visual purpose: columns compare categories, waterfalls show stepwise changes, funnels show stages, and treemaps show hierarchy.", "tip": "Waterfall = ups and downs; Funnel = stages narrowing; Treemap = nested boxes.", "priority": false}, {"id": 22, "title": "Display Platform Matching", "type": "matching", "prompt": "Match each display platform to its description.", "pairs": [["Shows display ads and videos on millions of websites, reaching about 90% of global internet users", "Google Display Network (GDN)"], ["Social media platform with billions of users across Facebook, Instagram, Messenger, and Audience Network", "Meta"], ["Bought through media agencies, enabling ads on high-profile websites such as the New York Times", "Premium Display"], ["Advertisers serve ads to visitors of certain website types in a package buy, such as shopping websites", "Network Buys"]], "why": "Premium Display refers to prestige placements acquired through agencies. Network Buys package inventory by type or category.", "tip": "Premium = prestige sites. Network Buys = grouped site categories.", "priority": false}];
+const CUES = [["Trust, authority, reputation, off-page SEO", "Trusted backlinks and credible referring websites"], ["Conversion optimization", "Conversion rate, value per visit, revenue impact"], ["Performance Max", "AI, automation, simple setup, reduced manual control"], ["Quality Score", "Keyword/ad/landing-page relevance; CTR; negative keywords"], ["Ad assets", "More information, improved relevance, stronger CTR, higher Quality Score"], ["Keyword tail types", "Short = broad/competitive; long = specific/high intent"], ["Hypothesis testing", "Goal first, then control/test, then test logistics"], ["Forecasting", "Goal allocation, channel distribution, media spend"], ["AI content tools", "Ideation and first drafts; always apply human review"], ["SEO traffic strategy", "Audience targeting plus content distribution and optimization"]];
+const $ = id => document.getElementById(id);
+let run=[], index=0, mode="full", answers=[], selected=new Set(), order=[], matches={}, locked=false, displayOrder=[];
+let latestStatus=new Map();
+function element(tag, text, className) {
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(className) el.className=className;
+  return el;
+}
+function shuffle(items) {
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]]; }
+  return copy;
+}
+function show(screen) {
+  ["start","training","results"].forEach(id=>$(id).hidden=id!==screen);
+  window.scrollTo(0,0);
+}
+function startRun(ids, retry=false) {
+  if(!ids.length) return;
+  run=ids.map(id=>BANK.find(q=>q.id===id));
+  index=0;answers=[];mode=retry?"retry":"full";
+  if(!retry) latestStatus=new Map();
+  show("training");renderQuestion();
+}
+function priorityTag(q) { return q.priority?element("span","High-Priority Repeat Topic","tag"):null; }
+function renderQuestion() {
+  const q=run[index];locked=false;selected=new Set();matches={};
+  $("counter").textContent=`Question ${index+1} of ${run.length}`;
+  $("mode-label").textContent=mode==="retry"?"Retry missed questions":"Full training";
+  $("progress").max=run.length;$("progress").value=index;
+  $("progress").setAttribute("aria-valuetext",`${index} of ${run.length} questions completed`);
+  $("question-type").textContent={multiple:"Multiple response · choose two",ordering:"Ordering",matching:"Matching"}[q.type];
+  $("priority").replaceChildren();const tag=priorityTag(q);if(tag)$("priority").append(tag);
+  $("question-title").textContent=q.title;$("prompt").textContent=q.prompt;
+  $("interaction").replaceChildren();$("validation").textContent="";$("selection-hint").textContent="";
+  $("feedback").hidden=true;$("check").hidden=false;$("check").disabled=false;
+  $("answer-fieldset").disabled=false;
+  $("instructions").textContent=q.type==="multiple"?"Choose exactly two answers.":
+    q.type==="ordering"?"Arrange all steps from first to last using the Move up and Move down buttons.":
+    "Select a match for each description. Match choices may be used more than once when appropriate.";
+  if(q.type==="multiple") {
+    displayOrder=shuffle(q.options.map((_,i)=>i));
+    displayOrder.forEach(i=>{
+      const label=element("label",undefined,"choice");label.id=`choice-${i}`;
+      const input=document.createElement("input");input.type="checkbox";input.value=i;input.id=`option-${i}`;
+      input.addEventListener("change",()=>{
+        if(locked)return;
+        if(input.checked)selected.add(i);else selected.delete(i);
+        $("validation").textContent="";
+        updateSelection();
+      });
+      label.append(input,element("span",q.options[i],"text"));$("interaction").append(label);
+    });
+    updateSelection();
+  } else if(q.type==="ordering") {
+    order=shuffle(q.items.map((_,i)=>i));
+    if(order.every((v,i)=>v===i)) order.push(order.shift());
+    renderOrder();
+    $("selection-hint").textContent="Use Tab to reach the controls and Enter or Space to move a step.";
+  } else {
+    const matchChoices=shuffle([...new Set(q.pairs.map(p=>p[1]))]);
+    displayOrder=shuffle(q.pairs.map((_,i)=>i));
+    displayOrder.forEach(i=>{
+      const row=element("div",undefined,"match-row");row.id=`match-row-${i}`;
+      const label=element("label",q.pairs[i][0]);label.htmlFor=`match-${i}`;
+      const select=document.createElement("select");select.id=`match-${i}`;
+      const placeholder=element("option","Choose a match…");placeholder.value="";select.append(placeholder);
+      matchChoices.forEach(choice=>{const opt=element("option",choice);opt.value=choice;select.append(opt)});
+      select.addEventListener("change",()=>{if(!locked){matches[i]=select.value;$("validation").textContent="";updateMatches();}});
+      row.append(label,select);$("interaction").append(row);
+    });
+    updateMatches();
+  }
+  $("question-title").focus();
+}
+function updateSelection() {
+  const count=selected.size;
+  $("selection-hint").textContent=`${count} of 2 answers selected.`;
+  $("check").disabled=count!==2;
+  document.querySelectorAll('#interaction input').forEach(input=>{input.disabled=locked||(!input.checked&&count>=2)});
+}
+function updateMatches() {
+  const q=run[index];const count=q.pairs.filter((_,i)=>matches[i]).length;
+  $("selection-hint").textContent=`${count} of ${q.pairs.length} matches selected.`;
+  $("check").disabled=count!==q.pairs.length;
+}
+function renderOrder(focusItem, direction) {
+  const q=run[index];$("interaction").replaceChildren();
+  order.forEach((item,pos)=>{
+    const row=element("div",undefined,"order-row");row.id=`order-row-${pos}`;
+    row.append(element("span",String(pos+1),"position"));
+    const text=element("div",q.items[item],"order-text");row.append(text);
+    if(!locked) {
+      const controls=element("div",undefined,"moves");
+      ["up","down"].forEach(dir=>{
+        const btn=element("button",dir==="up"?"↑ Up":"↓ Down","secondary");
+        btn.type="button";btn.id=`move-${item}-${dir}`;
+        btn.setAttribute("aria-label",`Move ${q.items[item]} ${dir}`);
+        btn.disabled=dir==="up"?pos===0:pos===order.length-1;
+        btn.addEventListener("click",()=>{
+          if(locked)return;
+          const dest=dir==="up"?pos-1:pos+1;
+          [order[pos],order[dest]]=[order[dest],order[pos]];
+          renderOrder(item,dir);
+        });
+        controls.append(btn);
+      });row.append(controls);
+    } else {
+      const good=item===pos;row.classList.add(good?"correct":"wrong");
+      text.append(element("span",good?"✓ Correct position":`✕ Incorrect position — belongs at step ${item+1}`,"status"));
+    }
+    $("interaction").append(row);
+  });
+  if(focusItem!==undefined) {
+    let btn=$(`move-${focusItem}-${direction}`);
+    if(btn.disabled)btn=$(`move-${focusItem}-${direction==="up"?"down":"up"}`);
+    btn.focus();
+  }
+}
+function appendCorrect(container,q) {
+  container.replaceChildren();
+  const list=element(q.type==="ordering"?"ol":"ul");
+  const texts=q.type==="multiple"?q.correct.map(i=>q.options[i]):
+    q.type==="ordering"?q.items:q.pairs.map(p=>`${p[0]} → ${p[1]}`);
+  texts.forEach(text=>list.append(element("li",text)));
+  container.append(list);
+}
+function checkAnswer(event) {
+  event.preventDefault();if(locked)return;
+  const q=run[index];
+  if(q.type==="multiple"&&selected.size!==2){$("validation").textContent="Choose exactly two answers before checking.";return;}
+  if(q.type==="matching"&&q.pairs.some((_,i)=>!matches[i])){$("validation").textContent="Choose a match for every description before checking.";return;}
+  const correct=q.type==="multiple"?selected.size===q.correct.length&&q.correct.every(i=>selected.has(i)):
+    q.type==="ordering"?order.every((item,pos)=>item===pos):q.pairs.every((p,i)=>matches[i]===p[1]);
+  locked=true;
+  answers.push({id:q.id,correct});latestStatus.set(q.id,correct);
+  $("progress").value=index+1;
+  $("progress").setAttribute("aria-valuetext",`${index+1} of ${run.length} questions completed`);
+  $("answer-fieldset").disabled=true;
+  $("check").hidden=true;
+  if(q.type==="multiple") {
+    q.options.forEach((_,i)=>{
+      const row=$(`choice-${i}`);row.classList.add("locked");
+      const isCorrect=q.correct.includes(i),isSelected=selected.has(i);
+      if(isCorrect||isSelected) {
+        row.classList.add(isCorrect?(isSelected?"correct":"missed"):"wrong");
+        row.querySelector(".text").append(element("span",
+          isCorrect?(isSelected?"✓ Correct choice":"! Missed correct choice"):"✕ Incorrect selected choice","status"));
+      } else row.querySelector(".text").append(element("span","Not selected — incorrect option","status"));
+      $(`option-${i}`).disabled=true;
+    });
+  } else if(q.type==="ordering") renderOrder();
+  else {
+    q.pairs.forEach((p,i)=>{
+      const row=$(`match-row-${i}`),good=matches[i]===p[1];row.classList.add(good?"correct":"wrong");
+      $(`match-${i}`).disabled=true;
+      row.append(element("span",good?"✓ Correct match":`✕ Incorrect match — correct: ${p[1]}`,"status"));
+    });
+  }
+  $("verdict").textContent=correct?"✓ Correct!":"✕ Incorrect — review and remember";
+  $("verdict").className=`verdict ${correct?"correct":"wrong"}`;
+  appendCorrect($("correct-answer"),q);
+  $("explanation").textContent=q.why;$("memory-tip").textContent=q.tip;
+  $("other-details").hidden=q.type!=="multiple";$("other-details").open=false;
+  $("other-options").replaceChildren();
+  if(q.others)q.others.forEach(text=>$("other-options").append(element("li",text)));
+  $("next").textContent=index===run.length-1?"View Results":"Next Question";
+  $("feedback").hidden=false;$("verdict").focus();
+}
+function renderResults() {
+  const count=answers.filter(a=>a.correct).length,pct=Math.round(count/run.length*100);
+  $("result-mode").textContent=mode==="retry"?"Missed-question retry completed":"Full training completed";
+  $("score").textContent=`${count} / ${run.length}`;$("percentage").textContent=`${pct}%`;
+  $("readiness").textContent=pct===100?"Excellent recall on this run. Use the recognition cues to keep these concepts fresh.":
+    pct>=80?"Strong progress. Review the remaining missed concepts and retry them to reinforce your recall.":
+    "Keep building your confidence. Study the missed-question explanations and memory tips, then try a targeted retry.";
+  $("scope-note").textContent=mode==="retry"?
+    "The score above covers this retry only. The review below shows the latest result for every question in the full bank. A question earns one point only when every required answer, match, or position is correct.":
+    "The score covers all 22 questions. A question earns one point only when every required answer, match, or position is correct.";
+  $("review-list").replaceChildren();
+  BANK.forEach(q=>{
+    const good=latestStatus.get(q.id)===true;
+    const li=element("li");const head=element("div",undefined,"review-title");
+    head.append(element("h3",`${q.id}. ${q.title}`),element("span",good?"✓ Correct":"✕ Missed",`badge ${good?"correct":"wrong"}`));
+    li.append(head);const tag=priorityTag(q);if(tag)li.append(tag);
+    if(!good) {
+      li.append(element("p",q.prompt));
+      li.append(element("h3","Correct answer"));const answer=element("div");appendCorrect(answer,q);li.append(answer);
+      li.append(element("h3","Why this is correct"),element("p",q.why));
+      const tip=element("div",undefined,"tip");tip.append(element("h3","Test-day memory tip"),element("p",q.tip));li.append(tip);
+    }
+    $("review-list").append(li);
+  });
+  const misses=BANK.filter(q=>latestStatus.get(q.id)===false);
+  $("retry").disabled=misses.length===0;
+  $("retry").title=misses.length?`Retry ${misses.length} missed questions`:"No missed questions remain";
+  $("cues-body").replaceChildren();
+  CUES.forEach(pair=>{const tr=element("tr");pair.forEach(text=>tr.append(element("td",text)));$("cues-body").append(tr)});
+  show("results");$("results-title").focus();
+}
+$("start-button").addEventListener("click",()=>startRun(BANK.map(q=>q.id)));
+$("answer-form").addEventListener("submit",checkAnswer);
+$("next").addEventListener("click",()=>{if(!locked)return;if(index+1<run.length){index++;renderQuestion()}else renderResults()});
+$("restart").addEventListener("click",()=>startRun(BANK.map(q=>q.id)));
+$("retry").addEventListener("click",()=>startRun(BANK.filter(q=>latestStatus.get(q.id)===false).map(q=>q.id),true));
+</script>
+</body>
+</html>
