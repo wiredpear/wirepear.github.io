@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Guide Exam 5</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f3f5; margin: 0; padding: 0; color: #1a1a1a; }
+  header { background: linear-gradient(135deg, #003d5c, #0077a3); color: white; padding: 30px 20px; text-align: center; }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 8px 0 0; opacity: 0.9; }
+  #container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+  .progress-bar { background: #d9e2e8; border-radius: 20px; height: 14px; overflow: hidden; margin-bottom: 25px; }
+  .progress-fill { background: #0077a3; height: 100%; width: 0%; transition: width 0.4s ease; }
+  .card { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 25px 28px; margin-bottom: 20px; }
+  .q-number { display: inline-block; background: #0077a3; color: white; border-radius: 50%; width: 34px; height: 34px; text-align: center; line-height: 34px; font-weight: bold; margin-right: 10px; }
+  .q-title { font-size: 17px; font-weight: 600; margin: 15px 0 5px; }
+  .q-prompt { color: #444; margin-bottom: 15px; }
+  .instructions { font-weight: 600; color: #0077a3; margin-bottom: 12px; font-size: 14px; }
+  .option { display: flex; align-items: center; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+  .option:hover { background: #f5f9fb; }
+  .option.selected { border-color: #0077a3; background: #e6f3f9; }
+  .option input { margin-right: 12px; transform: scale(1.2); }
+  .option.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .option.incorrect { border-color: #c62828; background: #fdecea; }
+  .order-list { list-style: none; padding: 0; }
+  .order-item { background: #f5f9fb; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; cursor: grab; display: flex; align-items: center; justify-content: space-between; }
+  .order-item.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .order-item.incorrect { border-color: #c62828; background: #fdecea; }
+  .order-item .handle { opacity: 0.5; font-size: 13px; }
+  .match-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+  .match-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
+  .match-select { flex: 0 0 220px; padding: 10px; border-radius: 8px; border: 2px solid #dce3e8; font-size: 14px; }
+  .match-select.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .match-select.incorrect { border-color: #c62828; background: #fdecea; }
+  .cat-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+  .cat-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
+  .cat-buttons { flex: 0 0 300px; display: flex; gap: 8px; }
+  .cat-btn { flex: 1; text-align: center; padding: 10px 6px; border-radius: 8px; border: 2px solid #dce3e8; cursor: pointer; font-size: 13px; background: white; }
+  .cat-btn.selected { border-color: #0077a3; background: #e6f3f9; }
+  .cat-btn.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .cat-btn.incorrect { border-color: #c62828; background: #fdecea; }
+  button.submit-btn { background: #0077a3; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+  button.submit-btn:hover { background: #005f85; }
+  button.submit-btn:disabled { background: #aac4cf; cursor: not-allowed; }
+  .feedback { margin-top: 16px; padding: 16px; border-radius: 8px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-box { background: #e8f5e9; border-left: 5px solid #2e7d32; }
+  .feedback.incorrect-box { background: #fdecea; border-left: 5px solid #c62828; }
+  .feedback h4 { margin: 0 0 8px; }
+  .feedback .tip { margin-top: 10px; background: #fff8e1; border-left: 5px solid #f9a825; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  .feedback .tip strong { color: #8d6e00; }
+  .feedback .repeat-flag { margin-top: 10px; background: #fde8e8; border-left: 5px solid #b71c1c; padding: 8px 14px; border-radius: 6px; font-size: 13px; color: #7a1313; }
+  .result-icon { font-size: 20px; margin-right: 8px; }
+  #summary { display: none; text-align: center; background: white; border-radius: 12px; padding: 40px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  #summary h2 { color: #0077a3; }
+  #score-display { font-size: 48px; font-weight: bold; color: #0077a3; margin: 10px 0; }
+  .restart-btn { background: #0077a3; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 15px; }
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 10px; }
+  .nav-btns button { background: #e2e8ec; color: #333; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+  .nav-btns button:hover { background: #d1dade; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📕 Study Guide Exam 5</h1>
+  <p>Interactive Review — Questions You Previously Missed</p>
+</header>
+
+<div id="container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizArea"></div>
+  <div class="nav-btns" id="navBtns" style="display:none;">
+    <button id="prevBtn">← Previous</button>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+  <div id="summary">
+    <h2>🎉 Review Complete!</h2>
+    <div id="score-display">0/10</div>
+    <p id="score-msg"></p>
+    <button class="restart-btn" onclick="restartQuiz()">Restart Review</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    type: "multi",
+    title: "Q1 — Characteristics of Effective Landing Pages",
+    prompt: "Assessing landing pages is an important part of any SEO strategy review of an organization's website. What are the characteristics of effective landing pages?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Focuses on one topic",
+      "Very frequently repeats optimized keywords",
+      "Focuses on multiple topics",
+      "Contains a call-to-action"
+    ],
+    correct: [0,3],
+    explain: {
+      wrong: "Frequently repeating keywords leads to keyword stuffing (penalized by search engines), and focusing on multiple topics dilutes clarity and relevance.",
+      right: "Effective landing pages focus on one clear topic (for relevance and clarity) and contain a strong call-to-action (to guide visitors toward conversion)."
+    },
+    tip: "Memory tip: 'One Topic, One Action.' A great landing page has a single focus and a clear next step — not keyword repetition or multiple messages."
+  },
+  {
+    type: "order",
+    title: "Q2 — Keyword Research Process",
+    prompt: "Conducting keyword research is an essential phase before proceeding to on-page optimization. Place the steps for conducting effective keyword research in the correct order.",
+    instructions: "Drag the steps into the correct order (1st to 6th):",
+    items: [
+      "Pick a topic or theme to focus on and research",
+      "Brainstorm keywords",
+      "Review keyword value and difficulty",
+      "Prioritize your target keywords",
+      "Choose primary, secondary, and tertiary keywords",
+      "Create topic clusters"
+    ],
+    correctOrder: [0,1,2,3,4,5],
+    explain: { right: "1) Pick a topic/theme, 2) Brainstorm keywords, 3) Review keyword value & difficulty, 4) Prioritize target keywords, 5) Choose primary/secondary/tertiary keywords, 6) Create topic clusters." },
+    tip: "Memory tip: 'P-B-R-P-C-T' — Pick, Brainstorm, Review, Prioritize, Choose, Topic-cluster.",
+    repeat: "🚨 This is the THIRD time you've missed this exact question. Write out this sequence from memory a few times until it's automatic."
+  },
+  {
+    type: "match",
+    title: "Q3 — AI Tools for Media Content Tasks",
+    prompt: "There's more to generative AI than just ChatGPT. AI tools can be used for images, video, and audio. Match the AI tool to the media content task it's best used for.",
+    instructions: "Select the correct AI tool for each task:",
+    descriptions: ["Image editing","Image creation","AI video creation","Audio transcription","Ensuring consistency across media"],
+    platforms: ["Adobe Photoshop","Canva","Stable Diffusion","Otter.ai","Synthesia"],
+    correctOrder: [0,2,4,3,1],
+    explain: { right: "Adobe Photoshop = image editing. Stable Diffusion = text-to-image creation. Synthesia = AI video creation. Otter.ai = audio transcription. Canva = consistency across media types." },
+    tip: "Memory tip: 'P-S-S-O-C' — Photoshop edits, Stable Diffusion creates images, Synthesia makes video, Otter transcribes, Canva keeps it consistent.",
+    repeat: "🚨 You've missed this exact matching question before — review each tool/task pairing individually until it sticks."
+  },
+  {
+    type: "multi",
+    title: "Q4 — Benefits of AI Tools for Content Scheduling",
+    prompt: "A content schedule can help marketers to streamline and organize their content planning strategy. What are the benefits of using AI tools to optimize content scheduling?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Facilitate data-driven decision-making",
+      "Enable scalability",
+      "Create content faster",
+      "Create click-worthy content"
+    ],
+    correct: [0,1],
+    explain: {
+      wrong: "Scheduling tools organize WHEN content is published — they don't speed up content creation itself, and they don't determine what makes content 'click-worthy' (that's a content quality issue, not a scheduling one).",
+      right: "AI scheduling tools use data/analytics to optimize posting times (data-driven decisions) and make it easier to manage large content calendars (scalability)."
+    },
+    tip: "Memory tip: 'Scheduling is about WHEN, not WHAT or HOW FAST.' It drives data-informed timing and scalability — not creation speed or content quality."
+  },
+  {
+    type: "multi",
+    title: "Q5 — Structuring a Google Ads Account",
+    prompt: "When managing a Google Ads account, especially multiple accounts, you need to carefully structure and organize them. What methods can you use to structure a Google Ads account?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Group similar clients together",
+      "Organize ad extensions by match type",
+      "Organize keywords and ad groups by search volume",
+      "Group keyword lists into ad groups and campaigns"
+    ],
+    correct: [2,3],
+    explain: {
+      wrong: "Ad extensions aren't organized by match type, and grouping clients together isn't a structuring method — structure should be based on themes, products, or services.",
+      right: "Organize by search volume (to prioritize resources) and group keywords into logical ad groups/campaigns (to improve relevance and performance)."
+    },
+    tip: "Memory tip: 'Structure by Strategy, not by Sales.' Build account structure around keywords/campaigns — not clients or extensions.",
+    repeat: "🚨 You've missed this exact question before — 'Group similar clients together' is a recurring wrong-answer trap."
+  },
+  {
+    type: "category",
+    title: "Q6 — Quality Score vs. Ad Rank",
+    prompt: "Quality Score and Ad Rank are crucial factors that determine where you appear in SERP, and how much it will cost you to do so. Choose the correct category for each statement.",
+    instructions: "Select Ad Rank or Quality Score for each statement:",
+    statements: [
+      "Allows advertisers with the highest score to appear first on the results page",
+      "Is worked out by multiplying CPC by quality score",
+      "A factor used by Google to determine what position your ad appears on the SERP",
+      "The metric Google assigns to your keyword based on how good or bad it determines your keyword to be",
+      "Improvements are a cost-effective way of increasing the position of your keywords",
+      "Is based on CTR, bid, and landing page relevance"
+    ],
+    categories: ["Ad Rank","Quality Score"],
+    correctCategory: [0,0,0,1,1,1],
+    explain: { right: "Ad Rank = the formula (CPC × Quality Score), the factor determining SERP position, and the metric that lets the highest-scoring advertiser appear first. Quality Score = Google's keyword quality metric (based on CTR, bid, landing page relevance), and improving it is a cost-effective way to boost position." },
+    tip: "Memory tip: 'Quality Score grades your keyword; Ad Rank decides your spot.' Anything about POSITION/RANKING = Ad Rank. Anything about CTR/bid/landing page RELEVANCE = Quality Score.",
+    repeat: "🚨 You've missed this Ad Rank vs. Quality Score concept before — focus especially on the 'SERP position factor' and 'CTR/bid/landing page relevance' statements, which you swapped again."
+  },
+  {
+    type: "multi",
+    title: "Q7 — Benefits of Outbound Advertising",
+    prompt: "Outbound advertising campaigns enable advertisers to target audiences and push their message 'out' to potential customers. What are the benefits of using outbound advertising with search campaigns?",
+    instructions: "Choose TWO options:",
+    options: [
+      "You can precisely target audiences that are near the end of the Buyer's Journey",
+      "Advertisers can initiate contact with the customer through targeted ads",
+      "Advertisers can generate and grow demand by targeting pre-defined audiences",
+      "It's easy to measure indirect conversions from outbound campaigns"
+    ],
+    correct: [1,2],
+    explain: {
+      wrong: "Outbound marketing is actually most effective near the START of the Buyer's Journey (when people are searching for solutions), not the end. Measuring indirect conversions across inbound/outbound channels is also complex, not easy.",
+      right: "Outbound advertising lets advertisers initiate contact with customers via targeted ads, and generate/grow demand by targeting pre-defined audiences — building brand awareness and reach."
+    },
+    tip: "Memory tip: 'Outbound starts the conversation, early in the journey.' It's about initiating contact and growing demand — not late-funnel precision or easy conversion tracking."
+  },
+  {
+    type: "multi",
+    title: "Q8 — How AI-Driven Insights Enhance Decision-Making",
+    prompt: "A combination of human intuition and AI tools is often the best approach when using AI for data interpretation. What are some of the ways that AI-driven insights enhance decision-making processes in marketing?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Assessing quality of output",
+      "Better targeted personalization and segmentation",
+      "Optimizing marketing spend",
+      "Elimination of human error"
+    ],
+    correct: [1,2],
+    explain: {
+      wrong: "AI tools still aren't a reliable judge of output quality — that requires human critical thinking. AI also doesn't eliminate human intervention, so it can't eliminate human error either.",
+      right: "AI enhances personalization/segmentation (by identifying the most relevant variables for customer groups) and optimizes marketing spend (by tracking performance across channels in real-time)."
+    },
+    tip: "Memory tip: 'AI Personalizes and Optimizes — but doesn't Police or Perfect.' It targets and tracks spend well, but can't judge quality or remove human error."
+  },
+  {
+    type: "match",
+    title: "Q9 — AI-Driven Competitor Research",
+    prompt: "AI tools enable businesses to conduct competitor research more efficiently. Match each type of AI-driven competitor research to the relevant tool.",
+    instructions: "Select the correct analysis type for each task:",
+    descriptions: [
+      "Automate data collection and analysis",
+      "Identify competitors' strengths and weaknesses from public opinions and feelings expressed in text data",
+      "Identify patterns that can anticipate competitor moves",
+      "Identify unmet customer needs"
+    ],
+    platforms: ["Competitive analysis","Sentiment analysis","Trend analysis","Comparative analysis"],
+    correctOrder: [0,1,2,3],
+    explain: { right: "Competitive analysis automates data collection. Sentiment analysis reads public opinions/feelings. Trend analysis spots patterns to anticipate competitor moves. Comparative analysis identifies unmet customer needs/market gaps." },
+    tip: "Memory tip: 'Competitive = Collects, Sentiment = Feelings, Trend = Predicts, Comparative = Gaps.' Match the keyword in the name to its core function.",
+    repeat: "🚨 You've now missed this exact matching question twice, getting ALL FOUR wrong both times. Try saying each pairing out loud 3x to lock it in."
+  },
+  {
+    type: "multi",
+    title: "Q10 — How AI Enhances Omnichannel Strategies",
+    prompt: "With an omnichannel strategy, digital marketers can reach people across a range of channels. How can AI enhance omnichannel strategies?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Focus on the top-performing channel",
+      "Integrate and analyze data from multiple channels",
+      "Repeat content across channels",
+      "Enhance customer journey mapping"
+    ],
+    correct: [1,3],
+    explain: {
+      wrong: "A true omnichannel strategy involves ALL channels, not just the top performer. Repeating the same content across channels also isn't best practice — each channel has different content guidelines and audience expectations.",
+      right: "AI integrates and analyzes data from multiple channels for a unified customer view, and enhances customer journey mapping by identifying key touchpoints for better engagement."
+    },
+    tip: "Memory tip: 'Omni = ALL channels, Unified — not Duplicated.' Integrate data and map the journey — don't focus narrowly or copy-paste content."
+  },
+  {
+    type: "multi",
+    title: "Q11 — Google Analytics Reports for SEO Evaluation",
+    prompt: "You can measure campaign performance using various Google Analytics reports. Which Google Analytics reports can you use to evaluate your SEO strategy?",
+    instructions: "Choose TWO options:",
+    options: [
+      "Pages and Screens Report",
+      "Affiliate Channel Report",
+      "Landing page Report",
+      "XML sitemaps Report"
+    ],
+    correct: [0,2],
+    explain: {
+      wrong: "The Affiliate Channel Report focuses on affiliate marketing performance, not SEO. The XML Sitemaps Report shows how Googlebot interacts with your sitemap — it's a technical crawl report, not an SEO performance evaluation tool.",
+      right: "The Pages and Screens Report shows how individual pages perform (helping identify popular content and improvement areas), and the Landing Page Report reveals user interactions on specific landing pages — both directly tied to SEO evaluation."
+    },
+    tip: "Memory tip: 'Pages & Landing = Performance. Affiliate & XML = Not SEO.' Stick to reports that show on-page/user performance, not channel-specific or technical crawl data."
+  }
+];
+
+let current = 0;
+let answered = new Array(questions.length).fill(false);
+let scores = new Array(questions.length).fill(false);
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+  const q = questions[current];
+  const area = document.getElementById('quizArea');
+  let html = `<div class="card">
+    <div><span class="q-number">${current+1}</span><span class="q-title">${q.title}</span></div>
+    <div class="q-prompt">${q.prompt}</div>
+    <div class="instructions">${q.instructions}</div>`;
+
+  if (q.type === "multi") {
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[current] && userAnswers[current].includes(i);
+      html += `<div class="option ${selected ? 'selected' : ''}" onclick="toggleOption(${i})" id="opt-${i}">
+        <input type="checkbox" ${selected ? 'checked' : ''} disabled>
+        <span>${opt}</span>
+      </div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkMulti()" ${answered[current] ? 'disabled' : ''}>Submit Answer</button>`;
+  } else if (q.type === "order") {
+    html += `<ul class="order-list" id="orderList">`;
+    let order = userAnswers[current] || q.items.map((_, i) => i);
+    order.forEach((idx, pos) => {
+      html += `<li class="order-item" draggable="true" data-idx="${idx}" id="order-${pos}">
+        <span>${pos+1}. ${q.items[idx]}</span><span class="handle">⠿⠿</span>
+      </li>`;
+    });
+    html += `</ul><button class="submit-btn" id="submitBtn" onclick="checkOrder()" ${answered[current] ? 'disabled' : ''}>Submit Order</button>`;
+  } else if (q.type === "match") {
+    let sel = userAnswers[current] || new Array(q.descriptions.length).fill("");
+    q.descriptions.forEach((desc, i) => {
+      html += `<div class="match-row">
+        <div class="match-desc">${desc}</div>
+        <select class="match-select" id="match-${i}" onchange="setMatch(${i}, this.value)">
+          <option value="">Select...</option>
+          ${q.platforms.map(p => `<option value="${p}" ${sel[i]===p ? 'selected' : ''}>${p}</option>`).join('')}
+        </select>
+      </div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkMatch()" ${answered[current] ? 'disabled' : ''}>Submit Matches</button>`;
+  } else if (q.type === "category") {
+    let sel = userAnswers[current] || new Array(q.statements.length).fill(null);
+    q.statements.forEach((stmt, i) => {
+      html += `<div class="cat-row">
+        <div class="cat-desc">${stmt}</div>
+        <div class="cat-buttons">
+          ${q.categories.map((cat, ci) => `<div class="cat-btn ${sel[i]===ci ? 'selected' : ''}" onclick="setCategory(${i},${ci})" id="cat-${i}-${ci}">${cat}</div>`).join('')}
+        </div>
+      </div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkCategory()" ${answered[current] ? 'disabled' : ''}>Submit Answers</button>`;
+  }
+
+  html += `<div class="feedback" id="feedback"></div></div>`;
+  area.innerHTML = html;
+
+  if (q.type === "order") setupDragDrop();
+  if (answered[current]) {
+    showFeedback(scores[current]);
+    lockOptions();
+  }
+
+  document.getElementById('navBtns').style.display = 'flex';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === questions.length - 1 ? "Finish →" : "Next →";
+  updateProgress();
+}
+
+function toggleOption(i) {
+  if (answered[current]) return;
+  if (!userAnswers[current]) userAnswers[current] = [];
+  const idx = userAnswers[current].indexOf(i);
+  if (idx > -1) userAnswers[current].splice(idx, 1);
+  else userAnswers[current].push(i);
+  renderQuiz();
+}
+
+function setMatch(i, val) {
+  if (!userAnswers[current]) userAnswers[current] = new Array(questions[current].descriptions.length).fill("");
+  userAnswers[current][i] = val;
+}
+
+function setCategory(i, ci) {
+  if (answered[current]) return;
+  if (!userAnswers[current]) userAnswers[current] = new Array(questions[current].statements.length).fill(null);
+  userAnswers[current][i] = ci;
+  renderQuiz();
+}
+
+function setupDragDrop() {
+  const list = document.getElementById('orderList');
+  let dragged;
+  list.querySelectorAll('.order-item').forEach(item => {
+    item.addEventListener('dragstart', () => { dragged = item; });
+    item.addEventListener('dragover', e => e.preventDefault());
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      if (dragged !== item) {
+        const items = Array.from(list.children);
+        const draggedIdx = items.indexOf(dragged);
+        const targetIdx = items.indexOf(item);
+        if (draggedIdx < targetIdx) list.insertBefore(dragged, item.nextSibling);
+        else list.insertBefore(dragged, item);
+        const newOrder = Array.from(list.children).map(el => parseInt(el.dataset.idx));
+        userAnswers[current] = newOrder;
+        Array.from(list.children).forEach((el, pos) => {
+          el.querySelector('span').textContent = `${pos+1}. ${questions[current].items[parseInt(el.dataset.idx)]}`;
+        });
+      }
+    });
+  });
+}
+
+function checkMulti() {
+  const q = questions[current];
+  const user = (userAnswers[current] || []).slice().sort();
+  const correct = q.correct.slice().sort();
+  const isCorrect = JSON.stringify(user) === JSON.stringify(correct);
+  answered[current] = true;
+  scores[current] = isCorrect;
+  q.options.forEach((opt, i) => {
+    const el = document.getElementById('opt-' + i);
+    if (q.correct.includes(i)) el.classList.add('correct');
+    else if (user.includes(i)) el.classList.add('incorrect');
+  });
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(isCorrect);
+}
+
+function checkOrder() {
+  const q = questions[current];
+  const list = document.getElementById('orderList');
+  const userOrder = Array.from(list.children).map(el => parseInt(el.dataset.idx));
+  const isCorrect = JSON.stringify(userOrder) === JSON.stringify(q.correctOrder);
+  answered[current] = true;
+  scores[current] = isCorrect;
+  userAnswers[current] = userOrder;
+  Array.from(list.children).forEach((el, pos) => {
+    if (parseInt(el.dataset.idx) === q.correctOrder[pos]) el.classList.add('correct');
+    else el.classList.add('incorrect');
+  });
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(isCorrect);
+}
+
+function checkMatch() {
+  const q = questions[current];
+  let allCorrect = true;
+  q.descriptions.forEach((desc, i) => {
+    const el = document.getElementById('match-' + i);
+    const correctPlatform = q.platforms[q.correctOrder[i]];
+    if (el.value === correctPlatform) el.classList.add('correct');
+    else { el.classList.add('incorrect'); allCorrect = false; }
+    el.disabled = true;
+  });
+  answered[current] = true;
+  scores[current] = allCorrect;
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(allCorrect);
+}
+
+function checkCategory() {
+  const q = questions[current];
+  const user = userAnswers[current] || [];
+  let allCorrect = true;
+  q.statements.forEach((stmt, i) => {
+    const correctIdx = q.correctCategory[i];
+    q.categories.forEach((cat, ci) => {
+      const el = document.getElementById(`cat-${i}-${ci}`);
+      if (ci === correctIdx) el.classList.add('correct');
+      else if (user[i] === ci) el.classList.add('incorrect');
+    });
+    if (user[i] !== correctIdx) allCorrect = false;
+  });
+  answered[current] = true;
+  scores[current] = allCorrect;
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(allCorrect);
+}
+
+function lockOptions() {
+  const q = questions[current];
+  if (q.type === "multi") {
+    const user = userAnswers[current] || [];
+    q.options.forEach((opt, i) => {
+      const el = document.getElementById('opt-' + i);
+      if (!el) return;
+      el.onclick = null;
+      if (q.correct.includes(i)) el.classList.add('correct');
+      else if (user.includes(i)) el.classList.add('incorrect');
+    });
+  } else if (q.type === "match") {
+    q.descriptions.forEach((desc, i) => {
+      const el = document.getElementById('match-' + i);
+      if (!el) return;
+      el.disabled = true;
+      const correctPlatform = q.platforms[q.correctOrder[i]];
+      if (el.value === correctPlatform) el.classList.add('correct');
+      else el.classList.add('incorrect');
+    });
+  } else if (q.type === "order") {
+    const list = document.getElementById('orderList');
+    Array.from(list.children).forEach((el, pos) => {
+      el.setAttribute('draggable', 'false');
+      if (parseInt(el.dataset.idx) === q.correctOrder[pos]) el.classList.add('correct');
+      else el.classList.add('incorrect');
+    });
+  } else if (q.type === "category") {
+    const user = userAnswers[current] || [];
+    q.statements.forEach((stmt, i) => {
+      const correctIdx = q.correctCategory[i];
+      q.categories.forEach((cat, ci) => {
+        const el = document.getElementById(`cat-${i}-${ci}`);
+        if (!el) return;
+        el.onclick = null;
+        if (ci === correctIdx) el.classList.add('correct');
+        else if (user[i] === ci) el.classList.add('incorrect');
+      });
+    });
+  }
+}
+
+function showFeedback(isCorrect) {
+  const q = questions[current];
+  const fb = document.getElementById('feedback');
+  fb.classList.add('show');
+  fb.classList.add(isCorrect ? 'correct-box' : 'incorrect-box');
+  let html = '';
+  if (isCorrect) {
+    html += `<h4><span class="result-icon">✅</span>Correct!</h4><p>${q.explain.right}</p>`;
+  } else {
+    html += `<h4><span class="result-icon">❌</span>Not quite — here's why:</h4>`;
+    if (q.explain.wrong) html += `<p>${q.explain.wrong}</p>`;
+    html += `<p><strong>Correct answer explanation:</strong> ${q.explain.right}</p>`;
+  }
+  html += `<div class="tip"><strong>💡 Memory Tip:</strong> ${q.tip}</div>`;
+  if (q.repeat) html += `<div class="repeat-flag">${q.repeat}</div>`;
+  fb.innerHTML = html;
+}
+
+function updateProgress() {
+  const answeredCount = answered.filter(a => a).length;
+  document.getElementById('progressFill').style.width = (answeredCount / questions.length * 100) + "%";
+}
+
+document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; renderQuiz(); } };
+document.getElementById('nextBtn').onclick = () => {
+  if (current < questions.length - 1) { current++; renderQuiz(); }
+  else { showSummary(); }
+};
+
+function showSummary() {
+  document.getElementById('quizArea').innerHTML = '';
+  document.getElementById('navBtns').style.display = 'none';
+  const summary = document.getElementById('summary');
+  summary.style.display = 'block';
+  const total = scores.filter(s => s).length;
+  document.getElementById('score-display').textContent = `${total}/${questions.length}`;
+  let msg = '';
+  if (total === questions.length) msg = "Perfect score! You've mastered these concepts. 🎯";
+  else if (total >= questions.length * 0.7) msg = "Great work! Review the memory tips on missed items before your next attempt.";
+  else msg = "Keep practicing! Revisit the explanations and memory tips above, then try again.";
+  document.getElementById('score-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  current = 0;
+  answered = new Array(questions.length).fill(false);
+  scores = new Array(questions.length).fill(false);
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById('summary').style.display = 'none';
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
