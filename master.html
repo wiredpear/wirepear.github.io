@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Guide Master</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f3f5; margin: 0; padding: 0; color: #1a1a1a; }
+  header { background: linear-gradient(135deg, #003d5c, #0077a3); color: white; padding: 30px 20px; text-align: center; }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 8px 0 0; opacity: 0.9; }
+  #container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+  .progress-bar { background: #d9e2e8; border-radius: 20px; height: 14px; overflow: hidden; margin-bottom: 10px; }
+  .progress-fill { background: #0077a3; height: 100%; width: 0%; transition: width 0.4s ease; }
+  .progress-label { text-align: center; font-size: 13px; color: #555; margin-bottom: 20px; }
+  .group-header { background: #003d5c; color: white; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; }
+  .card { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 25px 28px; margin-bottom: 20px; }
+  .q-number { display: inline-block; background: #0077a3; color: white; border-radius: 50%; width: 34px; height: 34px; text-align: center; line-height: 34px; font-weight: bold; margin-right: 10px; }
+  .q-title { font-size: 17px; font-weight: 600; margin: 15px 0 5px; }
+  .q-prompt { color: #444; margin-bottom: 15px; }
+  .instructions { font-weight: 600; color: #0077a3; margin-bottom: 12px; font-size: 14px; }
+  .option { display: flex; align-items: center; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+  .option:hover { background: #f5f9fb; }
+  .option.selected { border-color: #0077a3; background: #e6f3f9; }
+  .option input { margin-right: 12px; transform: scale(1.2); }
+  .option.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .option.incorrect { border-color: #c62828; background: #fdecea; }
+  .order-list { list-style: none; padding: 0; }
+  .order-item { background: #f5f9fb; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; cursor: grab; display: flex; align-items: center; justify-content: space-between; }
+  .order-item.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .order-item.incorrect { border-color: #c62828; background: #fdecea; }
+  .order-item .handle { opacity: 0.5; font-size: 13px; }
+  .match-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+  .match-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
+  .match-select { flex: 0 0 220px; padding: 10px; border-radius: 8px; border: 2px solid #dce3e8; font-size: 14px; }
+  .match-select.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .match-select.incorrect { border-color: #c62828; background: #fdecea; }
+  .cat-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+  .cat-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
+  .cat-buttons { flex: 0 0 300px; display: flex; gap: 8px; }
+  .cat-btn { flex: 1; text-align: center; padding: 10px 6px; border-radius: 8px; border: 2px solid #dce3e8; cursor: pointer; font-size: 13px; background: white; }
+  .cat-btn.selected { border-color: #0077a3; background: #e6f3f9; }
+  .cat-btn.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .cat-btn.incorrect { border-color: #c62828; background: #fdecea; }
+  button.submit-btn { background: #0077a3; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+  button.submit-btn:hover { background: #005f85; }
+  button.submit-btn:disabled { background: #aac4cf; cursor: not-allowed; }
+  .feedback { margin-top: 16px; padding: 16px; border-radius: 8px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-box { background: #e8f5e9; border-left: 5px solid #2e7d32; }
+  .feedback.incorrect-box { background: #fdecea; border-left: 5px solid #c62828; }
+  .feedback h4 { margin: 0 0 8px; }
+  .feedback .tip { margin-top: 10px; background: #fff8e1; border-left: 5px solid #f9a825; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  .feedback .tip strong { color: #8d6e00; }
+  .feedback .repeat-flag { margin-top: 10px; background: #fde8e8; border-left: 5px solid #b71c1c; padding: 8px 14px; border-radius: 6px; font-size: 13px; color: #7a1313; }
+  .result-icon { font-size: 20px; margin-right: 8px; }
+  #summary { display: none; text-align: center; background: white; border-radius: 12px; padding: 40px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  #summary h2 { color: #0077a3; }
+  #score-display { font-size: 48px; font-weight: bold; color: #0077a3; margin: 10px 0; }
+  .restart-btn { background: #0077a3; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 15px; }
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 10px; }
+  .nav-btns button { background: #e2e8ec; color: #333; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+  .nav-btns button:hover { background: #d1dade; }
+  .jump-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .jump-btn { width: 32px; height: 32px; border-radius: 6px; border: 2px solid #dce3e8; background: white; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .jump-btn.done-correct { background: #e8f5e9; border-color: #2e7d32; }
+  .jump-btn.done-incorrect { background: #fdecea; border-color: #c62828; }
+  .jump-btn.active { outline: 2px solid #0077a3; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 Study Guide — Master Review</h1>
+  <p>Combined from Exams 2, 3, 4 & 5 — 32 Unique Questions</p>
+</header>
+
+<div id="container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 32 answered</div>
+  <div class="jump-nav" id="jumpNav"></div>
+  <div id="quizArea"></div>
+  <div class="nav-btns" id="navBtns" style="display:none;">
+    <button id="prevBtn">← Previous</button>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+  <div id="summary">
+    <h2>🎉 Review Complete!</h2>
+    <div id="score-display">0/32</div>
+    <p id="score-msg"></p>
+    <button class="restart-btn" onclick="restartQuiz()">Restart Review</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // ===== SEO =====
+  { group: "SEO", type: "multi", title: "SEO: Building Website Reputation",
+    prompt: "A website has to be trustworthy and reliable in order to rank in Google. What steps can you take to enhance the reputation of a website from an SEO perspective?",
+    instructions: "Choose TWO options:",
+    options: ["Drive more SEO juice directly from links on social media","Ask bloggers to publish articles about the products and link back to the site","Build up links between the website and trusted websites","Include high-resolution images on the home page"],
+    correct: [1,2],
+    explain: { wrong: "Social media links don't directly pass SEO 'link juice,' and high-resolution images improve UX but don't build trust/authority signals for SEO.", right: "Credible backlinks — from bloggers and trusted/authoritative websites — build a site's reputation and authority." },
+    tip: "Memory tip: 'Trust comes from links, not looks.'" },
+
+  { group: "SEO", type: "multi", title: "SEO: User Interaction Signals",
+    prompt: "When you look at user interaction signals, you can understand whether a need has been met. What are the main user interaction signals that SEO experts believe Google currently relies on?",
+    instructions: "Choose TWO options:",
+    options: ["Dwell time","Page shares","Title tags","Clickthrough rate"],
+    correct: [0,3],
+    explain: { wrong: "Page shares reflect social popularity, not search interaction. Title tags are an on-page element, not a behavioral signal.", right: "Dwell time and Clickthrough rate directly measure user behavior after a search." },
+    tip: "Memory tip: 'DT + CTR = Did They Click & Return?'" },
+
+  { group: "SEO", type: "multi", title: "SEO: Characteristics of Effective Landing Pages",
+    prompt: "Assessing landing pages is an important part of any SEO strategy review. What are the characteristics of effective landing pages?",
+    instructions: "Choose TWO options:",
+    options: ["Focuses on one topic","Very frequently repeats optimized keywords","Focuses on multiple topics","Contains a call-to-action"],
+    correct: [0,3],
+    explain: { wrong: "Repeating keywords leads to keyword stuffing (penalized by search engines), and multiple topics dilute clarity.", right: "Effective landing pages focus on one clear topic and contain a strong call-to-action." },
+    tip: "Memory tip: 'One Topic, One Action.'" },
+
+  { group: "SEO", type: "order", title: "SEO: Keyword Research Process",
+    prompt: "Conducting keyword research is an essential phase before proceeding to on-page optimization. Place the steps in the correct order.",
+    instructions: "Drag the steps into the correct order (1st to 6th):",
+    items: ["Pick a topic or theme to focus on and research","Brainstorm keywords","Review keyword value and difficulty","Prioritize your target keywords","Choose primary, secondary, and tertiary keywords","Create topic clusters"],
+    correctOrder: [0,1,2,3,4,5],
+    explain: { right: "1) Pick topic/theme, 2) Brainstorm keywords, 3) Review value & difficulty, 4) Prioritize target keywords, 5) Choose primary/secondary/tertiary, 6) Create topic clusters." },
+    tip: "Memory tip: 'P-B-R-P-C-T' — Pick, Brainstorm, Review, Prioritize, Choose, Topic-cluster.",
+    repeat: "🚨 Missed 3 times across prior exams — drill this sequence until automatic." },
+
+  { group: "SEO", type: "category", title: "SEO: Long-Tail vs. Short-Tail Keywords",
+    prompt: "Many SEO campaigns use a combination of short- and long-tail keywords. Match each characteristic to the correct keyword type.",
+    instructions: "Select Long-tail or Short-tail for each characteristic:",
+    statements: ["Easier to research","Harder to research","Harder to convert","Harder to rank","Easier to rank","Showing higher buyer intent"],
+    categories: ["Long-tail keyword","Short-tail keyword"],
+    correctCategory: [1,0,1,1,0,0],
+    explain: { right: "Short-tail: easier to research (high volume data), harder to rank (high competition), harder to convert (low intent). Long-tail: harder to research (less data), easier to rank (less competition), higher buyer intent." },
+    tip: "Memory tip: 'Short & Broad = Seen often, Sold rarely. Long & Specific = Searched less, Sells better.'" },
+
+  { group: "SEO", type: "multi", title: "SEO: Google Analytics Reports for SEO Evaluation",
+    prompt: "You can measure campaign performance using various Google Analytics reports. Which reports can you use to evaluate your SEO strategy?",
+    instructions: "Choose TWO options:",
+    options: ["Pages and Screens Report","Affiliate Channel Report","Landing page Report","XML sitemaps Report"],
+    correct: [0,2],
+    explain: { wrong: "Affiliate Channel Report focuses on affiliate marketing, not SEO. XML Sitemaps Report is a technical crawl report, not an SEO performance tool.", right: "Pages and Screens Report shows page performance; Landing Page Report reveals user interactions — both directly tied to SEO evaluation." },
+    tip: "Memory tip: 'Pages & Landing = Performance. Affiliate & XML = Not SEO.'" },
+
+  { group: "SEO", type: "multi", title: "SEO: Tactics to Positively Impact Site Traffic",
+    prompt: "SEO can be a major driver of cost-effective traffic when executed correctly. What activities and tactics ensure a positive impact on site traffic?",
+    instructions: "Choose TWO options:",
+    options: ["Tailor the content of landing pages to target key demographics","Repurpose content for email marketing campaigns","Create content suitable for use across all devices","Focus on Google for voice search queries"],
+    correct: [0,1],
+    explain: { wrong: "Device-friendly content matters for UX but isn't a direct SEO traffic tactic. Narrow focus on one voice-search platform is too specific.", right: "Tailoring landing pages to demographics increases relevance; repurposing content for email extends reach across channels." },
+    tip: "Memory tip: 'Tailor and Repurpose = Traffic Multipliers.'" },
+
+  // ===== PPC / GOOGLE ADS =====
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Why Use Performance Max Campaigns",
+    prompt: "Why should marketers consider using Performance Max campaigns?",
+    instructions: "Choose TWO options:",
+    options: ["Reporting is granular","Marketers control the ad serving","They have a simplified campaign setup","They can help you create assets"],
+    correct: [2,3],
+    explain: { wrong: "Reporting is broad, not granular, and marketers actually lose control over ad serving — the AI takes charge.", right: "Performance Max offers simplified setup and AI-powered asset creation tools." },
+    tip: "Memory tip: 'Max simplicity, minus control.'" },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Improving CPC via Quality Score",
+    prompt: "CPC in Google Ads can be improved by increasing the quality score. What tactics can be employed?",
+    instructions: "Choose TWO options:",
+    options: ["Ensure the landing page is relevant to your keywords","Avoid using negative keywords","Use single-keyword Ad Groups","Include exciting benefits not mentioned on your landing page"],
+    correct: [0,2],
+    explain: { wrong: "You should USE negative keywords (not avoid them), and never promise benefits not on the landing page.", right: "A relevant landing page and single-keyword Ad Groups both boost Quality Score." },
+    tip: "Memory tip: 'Match it, don't stretch it.'" },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Structuring a Google Ads Account",
+    prompt: "When managing a Google Ads account, especially multiple accounts, you need to carefully structure and organize them. What methods can you use?",
+    instructions: "Choose TWO options:",
+    options: ["Organize keywords and ad groups by search volume","Group keyword lists into ad groups and campaigns","Organize ad extensions by match type","Group similar clients together"],
+    correct: [0,1],
+    explain: { wrong: "Ad extensions aren't organized by match type, and grouping clients isn't a structuring method.", right: "Organize by search volume and group keywords into logical ad groups/campaigns." },
+    tip: "Memory tip: 'Structure by Strategy, not by Sales.'",
+    repeat: "🚨 Missed twice across prior exams — 'Group similar clients' is a recurring trap." },
+
+  { group: "PPC & Google Ads", type: "match", title: "PPC: Keyword Match Types",
+    prompt: "As part of your PPC campaign, you need to choose the best match types to target. Match each keyword match type to the correct example.",
+    instructions: "Select the correct match type for each example:",
+    descriptions: ["[dog beds]", '"dog beds"', "dog bed"],
+    platforms: ["Exact match","Phrase match","Broad match"],
+    correctOrder: [0,1,2],
+    explain: { right: "Square brackets [ ] = Exact match. Quotation marks \" \" = Phrase match. No punctuation = Broad match." },
+    tip: "Memory tip: 'Brackets = Boxed in (Exact), Quotes = Quoted phrase (Phrase), Nothing = Nothing restricts it (Broad).'" },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Benefits of RLSA",
+    prompt: "RLSA enables advertisers to add a predefined audience or remarketing list to a paid search campaign. What are the benefits?",
+    instructions: "Choose TWO options:",
+    options: ["Advertisers can reduce the number of keywords that they use","It allows advertisers to target past visitors of their website","It allows advertisers to set lower bid adjustments for past visitors to competitor websites","It allows advertisers to analyze the keywords that past visitors to their website use"],
+    correct: [1,3],
+    explain: { wrong: "RLSA doesn't reduce keyword counts, and it targets YOUR past visitors — not competitors' traffic.", right: "RLSA lets you target and analyze the behavior of people who've already visited your own site." },
+    tip: "Memory tip: 'RLSA = Remarket to the Loyal, See their Activity.'" },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Google Ads Performance Metrics",
+    prompt: "When measuring the success of your paid campaign, you have to track and analyze a number of key metrics. What performance metrics discover if a campaign is successful?",
+    instructions: "Choose TWO options:",
+    options: ["Bid level","Page shares","Cost per click","Quality Score"],
+    correct: [2,3],
+    explain: { wrong: "Bid level alone doesn't indicate success, and page shares are a social metric, not ad performance.", right: "CPC (efficiency) and Quality Score (relevance/ad quality) directly reflect campaign performance." },
+    tip: "Memory tip: 'CPC + QS = Cash & Credibility.'",
+    repeat: "🚨 Missed twice — 'Page shares' is a recurring trap answer." },
+
+  { group: "PPC & Google Ads", type: "category", title: "PPC: Quality Score vs. Ad Rank",
+    prompt: "Quality Score and Ad Rank are crucial factors that determine where you appear in SERP, and how much it will cost you to do so.",
+    instructions: "Select Ad Rank or Quality Score for each statement:",
+    statements: ["Allows advertisers with the highest score to appear first on the results page","Is worked out by multiplying CPC by quality score","A factor used by Google to determine what position your ad appears on the SERP","The metric Google assigns to your keyword based on how good or bad it determines your keyword to be","Improvements are a cost-effective way of increasing the position of your keywords","Is based on CTR, bid, and landing page relevance"],
+    categories: ["Ad Rank","Quality Score"],
+    correctCategory: [0,0,0,1,1,1],
+    explain: { right: "Ad Rank = the formula (CPC × Quality Score), the SERP position factor, and determines who appears first. Quality Score = based on CTR/bid/landing page relevance, and improving it cost-effectively boosts position." },
+    tip: "Memory tip: 'Quality Score grades your keyword; Ad Rank decides your spot.'",
+    repeat: "🚨 Missed twice — you've swapped 'SERP position factor' and 'CTR/bid/landing page relevance' both times." },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Benefits of Ad Assets",
+    prompt: "Using ad assets, marketers can make their PPC campaigns more effective. What are the benefits of using ad assets in a PPC campaign?",
+    instructions: "Choose TWO options:",
+    options: ["They are easy to manage and require little attention","They can increase the quality score","They drive more clicks to the website","They don't need to be monitored or adjusted"],
+    correct: [1,2],
+    explain: { wrong: "Ad assets actually require ongoing monitoring and management — they're not 'set and forget.'", right: "Ad assets can boost Quality Score and drive more clicks/calls, enhancing the search experience." },
+    tip: "Memory tip: 'Assets Assist, but still need Attention.'" },
+
+  { group: "PPC & Google Ads", type: "multi", title: "PPC: Benefits of Outbound Advertising",
+    prompt: "Outbound advertising campaigns enable advertisers to target audiences and push their message 'out' to potential customers. What are the benefits with search campaigns?",
+    instructions: "Choose TWO options:",
+    options: ["You can precisely target audiences that are near the end of the Buyer's Journey","Advertisers can initiate contact with the customer through targeted ads","Advertisers can generate and grow demand by targeting pre-defined audiences","It's easy to measure indirect conversions from outbound campaigns"],
+    correct: [1,2],
+    explain: { wrong: "Outbound is most effective near the START of the Buyer's Journey, not the end. Measuring indirect conversions is complex, not easy.", right: "Outbound lets advertisers initiate contact and generate/grow demand by targeting pre-defined audiences." },
+    tip: "Memory tip: 'Outbound starts the conversation, early in the journey.'" },
+
+  // ===== DISPLAY & AUDIENCE =====
+  { group: "Display & Audience Targeting", type: "match", title: "Display: Platform Matching",
+    prompt: "A range of display platforms are used in search marketing campaigns to advertise products and services. Match each platform to the correct description.",
+    instructions: "Select the correct platform for each description:",
+    descriptions: ["Allows you to show display ads and videos on millions of websites and reach approximately 90% of global internet users","This social media platform has billions of users across Facebook, Instagram, Messenger, and the Audience Network","These campaigns are usually bought through media agencies enabling advertisers to serve ads on high-profile websites such as the New York Times","Advertisers can choose to serve ads to visitors of certain types of websites in a package buy – for example, on shopping websites"],
+    platforms: ["Google Display Network (GDN)","Meta","Network Buys","Premium Display"],
+    correctOrder: [0,1,2,3],
+    explain: { right: "GDN = massive reach (~90% of global users). Meta = the social suite. Network Buys = agency-brokered high-profile placements. Premium Display = package buys targeting specific site types." },
+    tip: "Memory tip: 'G for Giant reach, M for social Media, N for Network via agency, P for Package by site type.'" },
+
+  { group: "Display & Audience Targeting", type: "multi", title: "Display: Benefits of Google Display Network (GDN)",
+    prompt: "Google Display Network remains an immensely powerful and useful resource for advertisers. What are the benefits of using GDN to support search marketing campaigns?",
+    instructions: "Choose TWO options:",
+    options: ["Access to all websites globally, centrally managed through the Google Ads platform","Generate top-of-funnel demand that can drive more search traffic","Access to millions of websites and YouTube, centrally managed through the Google Ads platform","Mobile and app display targeting can improve app visibility in organic search results"],
+    correct: [1,2],
+    explain: { wrong: "GDN doesn't reach ALL websites globally, and display targeting doesn't impact organic search visibility.", right: "GDN's strengths are massive reach (millions of sites + YouTube) and generating top-of-funnel demand." },
+    tip: "Memory tip: 'Millions, not All. Funnel, not Found (organically).'" },
+
+  { group: "Display & Audience Targeting", type: "multi", title: "Audience: Custom Audiences from Conditions",
+    prompt: "When you set conditions, you can create custom audiences based on events and interactions with your website. Why should you do this?",
+    instructions: "Choose TWO options:",
+    options: ["It can become the basis for future remarketing campaigns","You can discover what predictive audiences might be available","You can exclude customers who abandoned cart before conversion","You can improve the performance of your ecommerce site"],
+    correct: [0,1],
+    explain: { wrong: "Excluding cart abandoners isn't the purpose, and improving ecommerce performance is a separate, indirect goal.", right: "Setting conditions builds a foundation for future remarketing and helps discover predictive audiences." },
+    tip: "Memory tip: 'Conditions today, Remarketing & Predictions tomorrow.'" },
+
+  // ===== ANALYTICS & TESTING =====
+  { group: "Analytics & Testing", type: "multi", title: "Analytics: Key Website Optimization Metrics",
+    prompt: "When aiming to improve a website's overall performance, digital marketers usually track conversion rates. What are the key metrics to best optimize your website?",
+    instructions: "Choose TWO options:",
+    options: ["Views per user","Average engagement time","Value per visit","New visitor conversion rate"],
+    correct: [2,3],
+    explain: { wrong: "Views per user and engagement time suggest interest but don't guarantee conversions or revenue.", right: "Value per visit and new visitor conversion rate are directly tied to conversion performance." },
+    tip: "Memory tip: 'Engagement ≠ Earnings.'" },
+
+  { group: "Analytics & Testing", type: "order", title: "Analytics: Hypothesis Testing Steps",
+    prompt: "By testing hypotheses, analysts are able to optimize campaign performance by altering single or multiple variables in a controlled way. Place the steps in the correct order.",
+    instructions: "Drag the steps into the correct order (1st to 4th):",
+    items: ["Identify the goal for the test","Create your control (existing set of variables) and test (new set of variables)","Set your test split, sample size, length of test, channel, or campaign to test","Begin testing"],
+    correctOrder: [0,1,2,3],
+    explain: { right: "1) Identify the goal, 2) Create control & test variable sets, 3) Set test parameters, 4) Begin testing." },
+    tip: "Memory tip: 'G-C-S-B: Goal, Control, Setup, Begin.'",
+    repeat: "🚨 Missed twice — review this exact sequence closely." },
+
+  { group: "Analytics & Testing", type: "multi", title: "Analytics: Forecasting with Historical Web Metrics",
+    prompt: "Analysts can use historical web metrics to make e-commerce forecasts, using one or two static metrics and one variable metric. What steps are involved?",
+    instructions: "Choose TWO options:",
+    options: ["Incorporate multiple business goals","Distribute your overall goal among your channels","Assign an average CPC to all channels","Calculate your media spend"],
+    correct: [1,3],
+    explain: { wrong: "This uses only one/two static metrics plus one variable — not multiple goals. A flat average CPC ignores channel variation.", right: "Distribute one overall goal across channels, and calculate actual media spend." },
+    tip: "Memory tip: 'One goal, split smart — not flat averages.'",
+    repeat: "🚨 Missed twice across prior exams." },
+
+  { group: "Analytics & Testing", type: "multi", title: "Strategy: Industry Changes Impacting Search Strategy",
+    prompt: "Search marketers must stay up to date with what is going on in the industry. How can industry changes impact your search marketing strategy?",
+    instructions: "Choose TWO options:",
+    options: ["Mobile developments may affect device bidding strategy","Economic factors may influence the number of future entrants to the market","New platforms may require an additional budget spend","Resurgent TV ads will eclipse search in a year or two"],
+    correct: [0,2],
+    explain: { wrong: "Economic factors affect the broader market, not specific tactics directly. The TV-ads claim is speculative, not reliable.", right: "Mobile developments directly affect bidding strategy, and new platforms may require extra budget." },
+    tip: "Memory tip: 'Direct & Actionable, not Broad or Speculative.'",
+    repeat: "🚨 Missed twice — 'Economic factors' is a recurring trap answer." },
+
+  // ===== AI IN MARKETING =====
+  { group: "AI in Marketing", type: "multi", title: "AI: Content Development Tools",
+    prompt: "AI tools can be used to streamline an entire digital marketing campaign. How can AI tools help digital marketers streamline and enhance content development?",
+    instructions: "Choose TWO options:",
+    options: ["Create content based purely on data","Eliminate the need for creativity","Generate ideas for content","Create initial drafts of content"],
+    correct: [2,3],
+    explain: { wrong: "AI shouldn't create content based purely on data — human intuition still matters, and it doesn't eliminate creativity.", right: "AI is valuable for brainstorming ideas and producing initial drafts that humans then review." },
+    tip: "Memory tip: 'AI drafts, humans crafts.'" },
+
+  { group: "AI in Marketing", type: "multi", title: "AI: Driving Strategic Innovation",
+    prompt: "How can digital marketers use AI to drive strategic innovation?",
+    instructions: "Choose TWO options:",
+    options: ["Prioritize ideas that were suggested by AI","Support the development of innovative products and services","Adapt competitors' AI ideas","Generate creative solutions"],
+    correct: [1,3],
+    explain: { wrong: "Don't automatically prioritize AI-suggested ideas without evaluation, nor simply copy competitors' AI ideas.", right: "AI supports innovation by analyzing market gaps to inspire products/services, and generating creative solutions." },
+    tip: "Memory tip: 'AI inspires, it doesn't decide.'" },
+
+  { group: "AI in Marketing", type: "match", title: "AI: Tools for Media Content Tasks",
+    prompt: "There's more to generative AI than just ChatGPT. AI tools can be used for images, video, and audio. Match the AI tool to the media content task.",
+    instructions: "Select the correct AI tool for each task:",
+    descriptions: ["Image editing","Image creation","AI video creation","Audio transcription","Ensuring consistency across media"],
+    platforms: ["Adobe Photoshop","Canva","Stable Diffusion","Otter.ai","Synthesia"],
+    correctOrder: [0,2,4,3,1],
+    explain: { right: "Adobe Photoshop = image editing. Stable Diffusion = text-to-image creation. Synthesia = AI video creation. Otter.ai = audio transcription. Canva = consistency across media." },
+    tip: "Memory tip: 'P-S-S-O-C' — Photoshop edits, Stable Diffusion creates images, Synthesia makes video, Otter transcribes, Canva keeps it consistent.",
+    repeat: "🚨 Missed twice — review each tool/task pairing individually." },
+
+  { group: "AI in Marketing", type: "multi", title: "AI: ChatGPT Benefits for Marketers",
+    prompt: "OpenAI's ChatGPT has become a hugely popular text-based generative AI tool. Identify the key benefits that ChatGPT can bring to digital marketers.",
+    instructions: "Choose TWO options:",
+    options: ["Complex content review","Content creation at scale","Brainstorming content ideas","Access to real-time information"],
+    correct: [1,2],
+    explain: { wrong: "Content review should still be done by a human, and ChatGPT doesn't have access to real-time information.", right: "ChatGPT's strengths are producing content at scale and brainstorming initial content ideas." },
+    tip: "Memory tip: 'ChatGPT Creates & Conceives, it doesn't Check or Chase (real-time news).'" },
+
+  { group: "AI in Marketing", type: "multi", title: "AI: Benefits for Content Scheduling",
+    prompt: "A content schedule can help marketers to streamline and organize their content planning strategy. What are the benefits of using AI tools to optimize content scheduling?",
+    instructions: "Choose TWO options:",
+    options: ["Facilitate data-driven decision-making","Enable scalability","Create content faster","Create click-worthy content"],
+    correct: [0,1],
+    explain: { wrong: "Scheduling organizes WHEN content is published — it doesn't speed up creation or determine content quality.", right: "AI scheduling uses data to optimize posting times and makes managing large content calendars easier." },
+    tip: "Memory tip: 'Scheduling is about WHEN, not WHAT or HOW FAST.'" },
+
+  { group: "AI in Marketing", type: "category", title: "AI vs. Machine Learning",
+    prompt: "Using a range of technologies, digital marketers can automate the data collection process, scraping large datasets from multiple sources rapidly. Match each data task to the most appropriate technology.",
+    instructions: "Select AI or Machine Learning for each task:",
+    statements: ["Uncovering the rationale behind the data","Identifying data patterns and trends","Finding anomalies in the data","Developing actionable insights from data"],
+    categories: ["AI","Machine Learning"],
+    correctCategory: [0,1,1,0],
+    explain: { right: "Machine learning spots patterns, trends, and anomalies. AI translates those data points into actionable insights and uncovers the 'why.'" },
+    tip: "Memory tip: 'ML finds the WHAT, AI explains the WHY.'" },
+
+  { group: "AI in Marketing", type: "multi", title: "AI: Enhancing Decision-Making",
+    prompt: "A combination of human intuition and AI tools is often the best approach when using AI for data interpretation. What are some ways AI-driven insights enhance decision-making?",
+    instructions: "Choose TWO options:",
+    options: ["Assessing quality of output","Better targeted personalization and segmentation","Optimizing marketing spend","Elimination of human error"],
+    correct: [1,2],
+    explain: { wrong: "AI still isn't a reliable judge of output quality, and it can't eliminate human error since it doesn't eliminate human involvement.", right: "AI enhances personalization/segmentation and optimizes marketing spend by tracking performance in real-time." },
+    tip: "Memory tip: 'AI Personalizes and Optimizes — but doesn't Police or Perfect.'" },
+
+  { group: "AI in Marketing", type: "match", title: "AI: Competitor Research Types",
+    prompt: "AI tools enable businesses to conduct competitor research more efficiently. Match each type of AI-driven competitor research to the relevant tool.",
+    instructions: "Select the correct analysis type for each task:",
+    descriptions: ["Automate data collection and analysis","Identify competitors' strengths and weaknesses from public opinions and feelings expressed in text data","Identify patterns that can anticipate competitor moves","Identify unmet customer needs"],
+    platforms: ["Competitive analysis","Sentiment analysis","Trend analysis","Comparative analysis"],
+    correctOrder: [0,1,2,3],
+    explain: { right: "Competitive analysis automates data collection. Sentiment analysis reads opinions/feelings. Trend analysis anticipates competitor moves. Comparative analysis identifies unmet needs." },
+    tip: "Memory tip: 'Competitive = Collects, Sentiment = Feelings, Trend = Predicts, Comparative = Gaps.'",
+    repeat: "🚨 Missed twice, getting ALL FOUR wrong both times — say each pairing out loud 3x." },
+
+  { group: "AI in Marketing", type: "multi", title: "AI: Enhancing Omnichannel Strategies",
+    prompt: "With an omnichannel strategy, digital marketers can reach people across a range of channels. How can AI enhance omnichannel strategies?",
+    instructions: "Choose TWO options:",
+    options: ["Focus on the top-performing channel","Integrate and analyze data from multiple channels","Repeat content across channels","Enhance customer journey mapping"],
+    correct: [1,3],
+    explain: { wrong: "True omnichannel involves ALL channels, and repeating content isn't best practice since each channel has different guidelines.", right: "AI integrates data from multiple channels for a unified view, and enhances customer journey mapping." },
+    tip: "Memory tip: 'Omni = ALL channels, Unified — not Duplicated.'" }
+];
+
+let current = 0;
+let answered = new Array(questions.length).fill(false);
+let scores = new Array(questions.length).fill(false);
+let userAnswers = new Array(questions.length).fill(null);
+
+function buildJumpNav() {
+  const nav = document.getElementById('jumpNav');
+  nav.innerHTML = questions.map((q,i) => `<div class="jump-btn" id="jump-${i}" onclick="goTo(${i})">${i+1}</div>`).join('');
+}
+
+function goTo(i) { current = i; renderQuiz(); }
+
+function updateJumpNav() {
+  questions.forEach((q,i) => {
+    const el = document.getElementById('jump-' + i);
+    el.classList.remove('active','done-correct','done-incorrect');
+    if (i === current) el.classList.add('active');
+    if (answered[i]) el.classList.add(scores[i] ? 'done-correct' : 'done-incorrect');
+  });
+}
+
+function renderQuiz() {
+  const q = questions[current];
+  const area = document.getElementById('quizArea');
+  let html = `<div class="group-header">${q.group}</div><div class="card">
+    <div><span class="q-number">${current+1}</span><span class="q-title">${q.title}</span></div>
+    <div class="q-prompt">${q.prompt}</div>
+    <div class="instructions">${q.instructions}</div>`;
+
+  if (q.type === "multi") {
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[current] && userAnswers[current].includes(i);
+      html += `<div class="option ${selected ? 'selected' : ''}" onclick="toggleOption(${i})" id="opt-${i}">
+        <input type="checkbox" ${selected ? 'checked' : ''} disabled><span>${opt}</span></div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkMulti()" ${answered[current] ? 'disabled' : ''}>Submit Answer</button>`;
+  } else if (q.type === "order") {
+    html += `<ul class="order-list" id="orderList">`;
+    let order = userAnswers[current] || q.items.map((_, i) => i);
+    order.forEach((idx, pos) => {
+      html += `<li class="order-item" draggable="true" data-idx="${idx}" id="order-${pos}">
+        <span>${pos+1}. ${q.items[idx]}</span><span class="handle">⠿⠿</span></li>`;
+    });
+    html += `</ul><button class="submit-btn" id="submitBtn" onclick="checkOrder()" ${answered[current] ? 'disabled' : ''}>Submit Order</button>`;
+  } else if (q.type === "match") {
+    let sel = userAnswers[current] || new Array(q.descriptions.length).fill("");
+    q.descriptions.forEach((desc, i) => {
+      html += `<div class="match-row"><div class="match-desc">${desc}</div>
+        <select class="match-select" id="match-${i}" onchange="setMatch(${i}, this.value)">
+          <option value="">Select...</option>
+          ${q.platforms.map(p => `<option value="${p}" ${sel[i]===p ? 'selected' : ''}>${p}</option>`).join('')}
+        </select></div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkMatch()" ${answered[current] ? 'disabled' : ''}>Submit Matches</button>`;
+  } else if (q.type === "category") {
+    let sel = userAnswers[current] || new Array(q.statements.length).fill(null);
+    q.statements.forEach((stmt, i) => {
+      html += `<div class="cat-row"><div class="cat-desc">${stmt}</div><div class="cat-buttons">
+          ${q.categories.map((cat, ci) => `<div class="cat-btn ${sel[i]===ci ? 'selected' : ''}" onclick="setCategory(${i},${ci})" id="cat-${i}-${ci}">${cat}</div>`).join('')}
+        </div></div>`;
+    });
+    html += `<button class="submit-btn" id="submitBtn" onclick="checkCategory()" ${answered[current] ? 'disabled' : ''}>Submit Answers</button>`;
+  }
+
+  html += `<div class="feedback" id="feedback"></div></div>`;
+  area.innerHTML = html;
+
+  if (q.type === "order") setupDragDrop();
+  if (answered[current]) { showFeedback(scores[current]); lockOptions(); }
+
+  document.getElementById('navBtns').style.display = 'flex';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === questions.length - 1 ? "Finish →" : "Next →";
+  updateProgress();
+  updateJumpNav();
+}
+
+function toggleOption(i) {
+  if (answered[current]) return;
+  if (!userAnswers[current]) userAnswers[current] = [];
+  const idx = userAnswers[current].indexOf(i);
+  if (idx > -1) userAnswers[current].splice(idx, 1); else userAnswers[current].push(i);
+  renderQuiz();
+}
+function setMatch(i, val) {
+  if (!userAnswers[current]) userAnswers[current] = new Array(questions[current].descriptions.length).fill("");
+  userAnswers[current][i] = val;
+}
+function setCategory(i, ci) {
+  if (answered[current]) return;
+  if (!userAnswers[current]) userAnswers[current] = new Array(questions[current].statements.length).fill(null);
+  userAnswers[current][i] = ci;
+  renderQuiz();
+}
+function setupDragDrop() {
+  const list = document.getElementById('orderList');
+  let dragged;
+  list.querySelectorAll('.order-item').forEach(item => {
+    item.addEventListener('dragstart', () => { dragged = item; });
+    item.addEventListener('dragover', e => e.preventDefault());
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      if (dragged !== item) {
+        const items = Array.from(list.children);
+        const draggedIdx = items.indexOf(dragged);
+        const targetIdx = items.indexOf(item);
+        if (draggedIdx < targetIdx) list.insertBefore(dragged, item.nextSibling);
+        else list.insertBefore(dragged, item);
+        const newOrder = Array.from(list.children).map(el => parseInt(el.dataset.idx));
+        userAnswers[current] = newOrder;
+        Array.from(list.children).forEach((el, pos) => {
+          el.querySelector('span').textContent = `${pos+1}. ${questions[current].items[parseInt(el.dataset.idx)]}`;
+        });
+      }
+    });
+  });
+}
+function checkMulti() {
+  const q = questions[current];
+  const user = (userAnswers[current] || []).slice().sort();
+  const correct = q.correct.slice().sort();
+  const isCorrect = JSON.stringify(user) === JSON.stringify(correct);
+  answered[current] = true; scores[current] = isCorrect;
+  q.options.forEach((opt, i) => {
+    const el = document.getElementById('opt-' + i);
+    if (q.correct.includes(i)) el.classList.add('correct');
+    else if (user.includes(i)) el.classList.add('incorrect');
+  });
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(isCorrect); updateProgress(); updateJumpNav();
+}
+function checkOrder() {
+  const q = questions[current];
+  const list = document.getElementById('orderList');
+  const userOrder = Array.from(list.children).map(el => parseInt(el.dataset.idx));
+  const isCorrect = JSON.stringify(userOrder) === JSON.stringify(q.correctOrder);
+  answered[current] = true; scores[current] = isCorrect; userAnswers[current] = userOrder;
+  Array.from(list.children).forEach((el, pos) => {
+    if (parseInt(el.dataset.idx) === q.correctOrder[pos]) el.classList.add('correct'); else el.classList.add('incorrect');
+  });
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(isCorrect); updateProgress(); updateJumpNav();
+}
+function checkMatch() {
+  const q = questions[current];
+  let allCorrect = true;
+  q.descriptions.forEach((desc, i) => {
+    const el = document.getElementById('match-' + i);
+    const correctPlatform = q.platforms[q.correctOrder[i]];
+    if (el.value === correctPlatform) el.classList.add('correct'); else { el.classList.add('incorrect'); allCorrect = false; }
+    el.disabled = true;
+  });
+  answered[current] = true; scores[current] = allCorrect;
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(allCorrect); updateProgress(); updateJumpNav();
+}
+function checkCategory() {
+  const q = questions[current];
+  const user = userAnswers[current] || [];
+  let allCorrect = true;
+  q.statements.forEach((stmt, i) => {
+    const correctIdx = q.correctCategory[i];
+    q.categories.forEach((cat, ci) => {
+      const el = document.getElementById(`cat-${i}-${ci}`);
+      if (ci === correctIdx) el.classList.add('correct');
+      else if (user[i] === ci) el.classList.add('incorrect');
+    });
+    if (user[i] !== correctIdx) allCorrect = false;
+  });
+  answered[current] = true; scores[current] = allCorrect;
+  document.getElementById('submitBtn').disabled = true;
+  showFeedback(allCorrect); updateProgress(); updateJumpNav();
+}
+function lockOptions() {
+  const q = questions[current];
+  if (q.type === "multi") {
+    const user = userAnswers[current] || [];
+    q.options.forEach((opt, i) => {
+      const el = document.getElementById('opt-' + i);
+      if (!el) return; el.onclick = null;
+      if (q.correct.includes(i)) el.classList.add('correct'); else if (user.includes(i)) el.classList.add('incorrect');
+    });
+  } else if (q.type === "match") {
+    q.descriptions.forEach((desc, i) => {
+      const el = document.getElementById('match-' + i);
+      if (!el) return; el.disabled = true;
+      const correctPlatform = q.platforms[q.correctOrder[i]];
+      if (el.value === correctPlatform) el.classList.add('correct'); else el.classList.add('incorrect');
+    });
+  } else if (q.type === "order") {
+    const list = document.getElementById('orderList');
+    Array.from(list.children).forEach((el, pos) => {
+      el.setAttribute('draggable', 'false');
+      if (parseInt(el.dataset.idx) === q.correctOrder[pos]) el.classList.add('correct'); else el.classList.add('incorrect');
+    });
+  } else if (q.type === "category") {
+    const user = userAnswers[current] || [];
+    q.statements.forEach((stmt, i) => {
+      const correctIdx = q.correctCategory[i];
+      q.categories.forEach((cat, ci) => {
+        const el = document.getElementById(`cat-${i}-${ci}`);
+        if (!el) return; el.onclick = null;
+        if (ci === correctIdx) el.classList.add('correct'); else if (user[i] === ci) el.classList.add('incorrect');
+      });
+    });
+  }
+}
+function showFeedback(isCorrect) {
+  const q = questions[current];
+  const fb = document.getElementById('feedback');
+  fb.classList.add('show'); fb.classList.add(isCorrect ? 'correct-box' : 'incorrect-box');
+  let html = '';
+  if (isCorrect) { html += `<h4><span class="result-icon">✅</span>Correct!</h4><p>${q.explain.right}</p>`; }
+  else {
+    html += `<h4><span class="result-icon">❌</span>Not quite — here's why:</h4>`;
+    if (q.explain.wrong) html += `<p>${q.explain.wrong}</p>`;
+    html += `<p><strong>Correct answer explanation:</strong> ${q.explain.right}</p>`;
+  }
+  html += `<div class="tip"><strong>💡 Memory Tip:</strong> ${q.tip}</div>`;
+  if (q.repeat) html += `<div class="repeat-flag">${q.repeat}</div>`;
+  fb.innerHTML = html;
+}
+function updateProgress() {
+  const answeredCount = answered.filter(a => a).length;
+  document.getElementById('progressFill').style.width = (answeredCount / questions.length * 100) + "%";
+  document.getElementById('progressLabel').textContent = `${answeredCount} of ${questions.length} answered`;
+}
+document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; renderQuiz(); } };
+document.getElementById('nextBtn').onclick = () => { if (current < questions.length - 1) { current++; renderQuiz(); } else { showSummary(); } };
+function showSummary() {
+  document.getElementById('quizArea').innerHTML = '';
+  document.getElementById('navBtns').style.display = 'none';
+  const summary = document.getElementById('summary');
+  summary.style.display = 'block';
+  const total = scores.filter(s => s).length;
+  document.getElementById('score-display').textContent = `${total}/${questions.length}`;
+  let msg = '';
+  if (total === questions.length) msg = "Perfect score! You've mastered all these concepts. 🎯";
+  else if (total >= questions.length * 0.7) msg = "Great work! Review the memory tips on missed items before your next attempt.";
+  else msg = "Keep practicing! Revisit the explanations and memory tips above, then try again.";
+  document.getElementById('score-msg').textContent = msg;
+}
+function restartQuiz() {
+  current = 0;
+  answered = new Array(questions.length).fill(false);
+  scores = new Array(questions.length).fill(false);
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById('summary').style.display = 'none';
+  renderQuiz();
+}
+buildJumpNav();
+renderQuiz();
+</script>
+
+</body>
+</html>
