@@ -2,70 +2,86 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Study Guide Master</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f3f5; margin: 0; padding: 0; color: #1a1a1a; }
-  header { background: linear-gradient(135deg, #003d5c, #0077a3); color: white; padding: 30px 20px; text-align: center; }
-  header h1 { margin: 0; font-size: 28px; }
-  header p { margin: 8px 0 0; opacity: 0.9; }
-  #container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
-  .progress-bar { background: #d9e2e8; border-radius: 20px; height: 14px; overflow: hidden; margin-bottom: 10px; }
+  header { background: linear-gradient(135deg, #003d5c, #0077a3); color: white; padding: 24px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 24px; line-height: 1.3; }
+  header p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; }
+  #container { max-width: 800px; margin: 20px auto; padding: 0 12px; }
+  .progress-bar { background: #d9e2e8; border-radius: 20px; height: 12px; overflow: hidden; margin-bottom: 8px; }
   .progress-fill { background: #0077a3; height: 100%; width: 0%; transition: width 0.4s ease; }
-  .progress-label { text-align: center; font-size: 13px; color: #555; margin-bottom: 20px; }
-  .group-header { background: #003d5c; color: white; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; }
-  .card { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 25px 28px; margin-bottom: 20px; }
-  .q-number { display: inline-block; background: #0077a3; color: white; border-radius: 50%; width: 34px; height: 34px; text-align: center; line-height: 34px; font-weight: bold; margin-right: 10px; }
-  .q-title { font-size: 17px; font-weight: 600; margin: 15px 0 5px; }
-  .q-prompt { color: #444; margin-bottom: 15px; }
-  .instructions { font-weight: 600; color: #0077a3; margin-bottom: 12px; font-size: 14px; }
-  .option { display: flex; align-items: center; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+  .progress-label { text-align: center; font-size: 12px; color: #555; margin-bottom: 16px; }
+  .group-header { background: #003d5c; color: white; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .card { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 18px 16px; margin-bottom: 16px; }
+  .q-number { display: inline-block; background: #0077a3; color: white; border-radius: 50%; width: 30px; height: 30px; text-align: center; line-height: 30px; font-weight: bold; margin-right: 8px; font-size: 14px; flex-shrink: 0; }
+  .q-title { font-size: 16px; font-weight: 600; margin: 12px 0 5px; line-height: 1.35; display: flex; align-items: flex-start; }
+  .q-prompt { color: #444; margin-bottom: 14px; font-size: 14px; line-height: 1.5; }
+  .instructions { font-weight: 600; color: #0077a3; margin-bottom: 10px; font-size: 13px; }
+  .option { display: flex; align-items: center; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: background 0.2s, border-color 0.2s; font-size: 14px; }
   .option:hover { background: #f5f9fb; }
   .option.selected { border-color: #0077a3; background: #e6f3f9; }
-  .option input { margin-right: 12px; transform: scale(1.2); }
+  .option input { margin-right: 10px; min-width: 20px; min-height: 20px; transform: scale(1.1); flex-shrink: 0; }
   .option.correct { border-color: #2e7d32; background: #e8f5e9; }
   .option.incorrect { border-color: #c62828; background: #fdecea; }
   .order-list { list-style: none; padding: 0; }
-  .order-item { background: #f5f9fb; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; cursor: grab; display: flex; align-items: center; justify-content: space-between; }
+  .order-item { background: #f5f9fb; border: 2px solid #dce3e8; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; cursor: grab; display: flex; align-items: center; justify-content: space-between; font-size: 14px; touch-action: none; }
   .order-item.correct { border-color: #2e7d32; background: #e8f5e9; }
   .order-item.incorrect { border-color: #c62828; background: #fdecea; }
-  .order-item .handle { opacity: 0.5; font-size: 13px; }
-  .match-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
-  .match-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
-  .match-select { flex: 0 0 220px; padding: 10px; border-radius: 8px; border: 2px solid #dce3e8; font-size: 14px; }
+  .order-item .handle { opacity: 0.5; font-size: 13px; padding-left: 8px; flex-shrink: 0; }
+  .match-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .match-desc { background: #f5f9fb; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+  .match-select { width: 100%; padding: 12px 10px; border-radius: 8px; border: 2px solid #dce3e8; font-size: 15px; }
   .match-select.correct { border-color: #2e7d32; background: #e8f5e9; }
   .match-select.incorrect { border-color: #c62828; background: #fdecea; }
-  .cat-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
-  .cat-desc { flex: 1; background: #f5f9fb; border-radius: 8px; padding: 12px; font-size: 14px; }
-  .cat-buttons { flex: 0 0 300px; display: flex; gap: 8px; }
-  .cat-btn { flex: 1; text-align: center; padding: 10px 6px; border-radius: 8px; border: 2px solid #dce3e8; cursor: pointer; font-size: 13px; background: white; }
+  .cat-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .cat-desc { background: #f5f9fb; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+  .cat-buttons { display: flex; gap: 8px; width: 100%; }
+  .cat-btn { flex: 1; text-align: center; padding: 12px 6px; border-radius: 8px; border: 2px solid #dce3e8; cursor: pointer; font-size: 13px; background: white; }
   .cat-btn.selected { border-color: #0077a3; background: #e6f3f9; }
   .cat-btn.correct { border-color: #2e7d32; background: #e8f5e9; }
   .cat-btn.incorrect { border-color: #c62828; background: #fdecea; }
-  button.submit-btn { background: #0077a3; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+  button.submit-btn { background: #0077a3; color: white; border: none; padding: 14px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 8px; width: 100%; }
   button.submit-btn:hover { background: #005f85; }
   button.submit-btn:disabled { background: #aac4cf; cursor: not-allowed; }
-  .feedback { margin-top: 16px; padding: 16px; border-radius: 8px; display: none; }
+  .feedback { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; font-size: 14px; }
   .feedback.show { display: block; }
   .feedback.correct-box { background: #e8f5e9; border-left: 5px solid #2e7d32; }
   .feedback.incorrect-box { background: #fdecea; border-left: 5px solid #c62828; }
-  .feedback h4 { margin: 0 0 8px; }
-  .feedback .tip { margin-top: 10px; background: #fff8e1; border-left: 5px solid #f9a825; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  .feedback h4 { margin: 0 0 8px; font-size: 15px; }
+  .feedback p { margin: 0 0 8px; line-height: 1.5; }
+  .feedback .tip { margin-top: 10px; background: #fff8e1; border-left: 5px solid #f9a825; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; line-height: 1.5; }
   .feedback .tip strong { color: #8d6e00; }
-  .feedback .repeat-flag { margin-top: 10px; background: #fde8e8; border-left: 5px solid #b71c1c; padding: 8px 14px; border-radius: 6px; font-size: 13px; color: #7a1313; }
-  .result-icon { font-size: 20px; margin-right: 8px; }
-  #summary { display: none; text-align: center; background: white; border-radius: 12px; padding: 40px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-  #summary h2 { color: #0077a3; }
-  #score-display { font-size: 48px; font-weight: bold; color: #0077a3; margin: 10px 0; }
-  .restart-btn { background: #0077a3; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 15px; }
-  .nav-btns { display: flex; justify-content: space-between; margin-top: 10px; }
-  .nav-btns button { background: #e2e8ec; color: #333; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+  .feedback .repeat-flag { margin-top: 10px; background: #fde8e8; border-left: 5px solid #b71c1c; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; color: #7a1313; line-height: 1.4; }
+  .result-icon { font-size: 18px; margin-right: 6px; }
+  #summary { display: none; text-align: center; background: white; border-radius: 12px; padding: 32px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  #summary h2 { color: #0077a3; font-size: 20px; }
+  #score-display { font-size: 40px; font-weight: bold; color: #0077a3; margin: 10px 0; }
+  .restart-btn { background: #0077a3; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 12px; width: 100%; max-width: 280px; }
+  .nav-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .nav-btns button { background: #e2e8ec; color: #333; border: none; padding: 12px 16px; border-radius: 8px; cursor: pointer; flex: 1; font-size: 14px; }
   .nav-btns button:hover { background: #d1dade; }
-  .jump-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-  .jump-btn { width: 32px; height: 32px; border-radius: 6px; border: 2px solid #dce3e8; background: white; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .jump-nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; justify-content: center; }
+  .jump-btn { width: 30px; height: 30px; border-radius: 6px; border: 2px solid #dce3e8; background: white; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .jump-btn.done-correct { background: #e8f5e9; border-color: #2e7d32; }
   .jump-btn.done-incorrect { background: #fdecea; border-color: #c62828; }
   .jump-btn.active { outline: 2px solid #0077a3; }
+
+  @media (min-width: 600px) {
+    header h1 { font-size: 28px; }
+    header p { font-size: 15px; }
+    .card { padding: 25px 28px; }
+    .q-title { font-size: 17px; }
+    .q-prompt { font-size: 15px; }
+    .match-row, .cat-row { flex-direction: row; align-items: center; }
+    .match-desc, .cat-desc { flex: 1; font-size: 14px; }
+    .match-select { flex: 0 0 220px; }
+    .cat-buttons { flex: 0 0 300px; }
+    button.submit-btn { width: auto; }
+    .jump-btn { width: 32px; height: 32px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -95,7 +111,6 @@
 
 <script>
 const questions = [
-  // ===== SEO =====
   { group: "SEO", type: "multi", title: "SEO: Building Website Reputation",
     prompt: "A website has to be trustworthy and reliable in order to rank in Google. What steps can you take to enhance the reputation of a website from an SEO perspective?",
     instructions: "Choose TWO options:",
@@ -154,7 +169,6 @@ const questions = [
     explain: { wrong: "Device-friendly content matters for UX but isn't a direct SEO traffic tactic. Narrow focus on one voice-search platform is too specific.", right: "Tailoring landing pages to demographics increases relevance; repurposing content for email extends reach across channels." },
     tip: "Memory tip: 'Tailor and Repurpose = Traffic Multipliers.'" },
 
-  // ===== PPC / GOOGLE ADS =====
   { group: "PPC & Google Ads", type: "multi", title: "PPC: Why Use Performance Max Campaigns",
     prompt: "Why should marketers consider using Performance Max campaigns?",
     instructions: "Choose TWO options:",
@@ -232,7 +246,6 @@ const questions = [
     explain: { wrong: "Outbound is most effective near the START of the Buyer's Journey, not the end. Measuring indirect conversions is complex, not easy.", right: "Outbound lets advertisers initiate contact and generate/grow demand by targeting pre-defined audiences." },
     tip: "Memory tip: 'Outbound starts the conversation, early in the journey.'" },
 
-  // ===== DISPLAY & AUDIENCE =====
   { group: "Display & Audience Targeting", type: "match", title: "Display: Platform Matching",
     prompt: "A range of display platforms are used in search marketing campaigns to advertise products and services. Match each platform to the correct description.",
     instructions: "Select the correct platform for each description:",
@@ -258,7 +271,6 @@ const questions = [
     explain: { wrong: "Excluding cart abandoners isn't the purpose, and improving ecommerce performance is a separate, indirect goal.", right: "Setting conditions builds a foundation for future remarketing and helps discover predictive audiences." },
     tip: "Memory tip: 'Conditions today, Remarketing & Predictions tomorrow.'" },
 
-  // ===== ANALYTICS & TESTING =====
   { group: "Analytics & Testing", type: "multi", title: "Analytics: Key Website Optimization Metrics",
     prompt: "When aiming to improve a website's overall performance, digital marketers usually track conversion rates. What are the key metrics to best optimize your website?",
     instructions: "Choose TWO options:",
@@ -294,7 +306,6 @@ const questions = [
     tip: "Memory tip: 'Direct & Actionable, not Broad or Speculative.'",
     repeat: "🚨 Missed twice — 'Economic factors' is a recurring trap answer." },
 
-  // ===== AI IN MARKETING =====
   { group: "AI in Marketing", type: "multi", title: "AI: Content Development Tools",
     prompt: "AI tools can be used to streamline an entire digital marketing campaign. How can AI tools help digital marketers streamline and enhance content development?",
     instructions: "Choose TWO options:",
@@ -382,9 +393,7 @@ function buildJumpNav() {
   const nav = document.getElementById('jumpNav');
   nav.innerHTML = questions.map((q,i) => `<div class="jump-btn" id="jump-${i}" onclick="goTo(${i})">${i+1}</div>`).join('');
 }
-
 function goTo(i) { current = i; renderQuiz(); }
-
 function updateJumpNav() {
   questions.forEach((q,i) => {
     const el = document.getElementById('jump-' + i);
@@ -393,12 +402,11 @@ function updateJumpNav() {
     if (answered[i]) el.classList.add(scores[i] ? 'done-correct' : 'done-incorrect');
   });
 }
-
 function renderQuiz() {
   const q = questions[current];
   const area = document.getElementById('quizArea');
   let html = `<div class="group-header">${q.group}</div><div class="card">
-    <div><span class="q-number">${current+1}</span><span class="q-title">${q.title}</span></div>
+    <div class="q-title"><span class="q-number">${current+1}</span><span>${q.title}</span></div>
     <div class="q-prompt">${q.prompt}</div>
     <div class="instructions">${q.instructions}</div>`;
 
@@ -449,7 +457,6 @@ function renderQuiz() {
   updateProgress();
   updateJumpNav();
 }
-
 function toggleOption(i) {
   if (answered[current]) return;
   if (!userAnswers[current]) userAnswers[current] = [];
